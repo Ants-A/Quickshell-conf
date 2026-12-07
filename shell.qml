@@ -20,6 +20,8 @@ ShellRoot {
     function lock(): void {lock.locked = true;}
   }
 
+  NetworkStatus { id: networkService }
+
   Variants {
     model: Quickshell.screens
     
@@ -44,6 +46,8 @@ ShellRoot {
       
       Bar {
         id: bar
+        networkStatus: networkService
+        notServer: notserver
       }
     }
   }
@@ -66,6 +70,7 @@ ShellRoot {
     model: Quickshell.screens
     CenterControl {
       id: centercontrol
+      networkStatus: networkService
       notServer: notserver
       required property var modelData
       screen: modelData

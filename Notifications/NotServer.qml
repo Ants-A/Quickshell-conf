@@ -99,6 +99,13 @@ Scope {
     persistenceSupported: true
 
     onNotification: n => {
+      const appName = n.appName.toLowerCase()
+      const desktopEntry = n.desktopEntry.toLowerCase()
+      const isDiscord = appName === "discord" || appName === "vesktop" ||
+                        desktopEntry === "discord" || desktopEntry === "vesktop"
+      if (!n.lastGeneration && !isDiscord) { // Default volume is 65536 = 100%, can change with --volume
+        Quickshell.execDetached(["paplay", "/usr/share/sounds/freedesktop/stereo/message.oga"])
+      }
       const saveHistory = !n.transient && n.appName.toLowerCase() !== "hyprshot"
 
       // Keep the history bounded.

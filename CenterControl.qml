@@ -9,60 +9,49 @@ import "./CenterControl/"
 
 PanelWindow {
   id: centerWindow
-  readonly property real uiScale: UiScale.factor(width)
+  readonly property real uiScale: UiScale.factor(screen ? screen.width : 0)
   property bool centerOpen: CenterIpcHandler.open
+  property real panelOffset: centerOpen ? 0 : implicitWidth
+  property var networkStatus
   property var notServer
-  property var default_x: 2028 * uiScale
-  WlrLayershell.namespace: "qs-bar"
+  WlrLayershell.namespace: "qs-center-control"
 
   anchors {
     top: true
     bottom: true
-    left: true
     right: true
   }
-
+  margins {
+    top: 20 * uiScale
+    bottom: 72 * uiScale
+    right: 0
+  }
+  Behavior on panelOffset {
+    SpringAnimation {
+      id: panelAnimation
+      spring: 10
+      damping: 0.75
+    }
+  }
+  implicitWidth: 532 * uiScale
+  visible: centerOpen || panelAnimation.running || panelOffset < implicitWidth
   color: "transparent"
   exclusionMode: ExclusionMode.Ignore
+  mask: Region { item: mainRect }
+  BackgroundEffect.blurRegion: Region {
+    item: mainRect
+    radius: mainRect.radius
+  }
 
-  mask: Region { item: centerOpen ? fullScreenCatcher : null }
-
-  Item {
-    id: fullScreenCatcher
-    anchors.fill: parent
-
-    MouseArea {
-      anchors.fill: parent
-      onClicked: CenterIpcHandler.open = false
-    }
-
-    Rectangle {
-      id: mainRect
-      anchors {
-        top: parent.top
-        bottom: parent.bottom
-        rightMargin: 20 * uiScale
-        topMargin: 20 * uiScale
-        bottomMargin: 72 * uiScale
-      }
-      x: centerOpen ? default_x : default_x + 1000   // <-- changed
-      width: 512 * uiScale
-      color: "#50000000"
-      border.width: 2 * uiScale
-      border.color: Colors.primary
-      radius: 16 * uiScale
-
-      MouseArea {
-        anchors.fill: parent
-        onClicked: {}
-      }
-
-      Behavior on x {
-        SpringAnimation {
-          spring: 5
-          damping: 0.35
-        }
-      }
+  Rectangle {
+    id: mainRect
+    x: centerWindow.panelOffset
+    width: centerWindow.width - 20 * uiScale
+    height: centerWindow.height
+    color: "#50000000"
+    border.width: 2 * uiScale
+    border.color: Colors.primary
+    radius: 16 * uiScale
 
       ColumnLayout {
         anchors {
@@ -77,7 +66,7 @@ PanelWindow {
         }
         spacing: 32 * uiScale
 
-        Wifi {}
+        Wifi { networkStatus: centerWindow.networkStatus }
         Bluetooth {}
 
         Rectangle { // notification history
@@ -156,11 +145,11 @@ PanelWindow {
             }
 
             addDisplaced: Transition {
-              NumberAnimation { properties: "x,y"; duration: 220 }
+              NumberAnimation { properties: "x,y"; duration: 120 }
             }
 
             removeDisplaced: Transition {
-              NumberAnimation { properties: "x,y"; duration: 220 }
+              NumberAnimation { properties: "x,y"; duration: 120 }
             }
           }
         }
@@ -171,5 +160,4 @@ PanelWindow {
         }
       }
     }
-  }
 }

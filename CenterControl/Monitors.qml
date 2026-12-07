@@ -39,9 +39,17 @@ Rectangle {
     anchors.fill: parent
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor
-    onClicked: Quickshell.execDetached([
-      "hyprctl", "dispatch",
-      'hl.dsp.exec_cmd("[float; center; size 1920 1080] kitty hyprmon")'
-    ])
+    onClicked: {
+      if (Quickshell.env("NIRI_SOCKET")) {
+        Quickshell.execDetached(["kitty", "--title", "nirimon", "nirimon"])
+      } else if (Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE")) {
+        Quickshell.execDetached([
+          "hyprctl", "dispatch",
+          'hl.dsp.exec_cmd("[float; center; size 1920 1080] kitty hyprmon")'
+        ])
+      } else {
+        console.warn("Cannot launch monitor: unsupported window manager")
+      }
+    }
   }
 }

@@ -15,6 +15,8 @@ import "SysPerformance.qml"
 
 Rectangle{
   id: root
+  required property var networkStatus
+  required property var notServer
   readonly property real uiScale: UiScale.factor(width)
   anchors {
     fill: parent
@@ -89,6 +91,12 @@ Rectangle{
           font.bold: true
           color: Colors.primary90
         }
+      }
+
+      StatusCapsule {
+        uiScale: root.uiScale
+        networkStatus: root.networkStatus
+        notServer: root.notServer
       }
     }
   }
