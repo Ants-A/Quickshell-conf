@@ -23,4 +23,5 @@ QtObject {
   readonly property real barBackOpacity: 0.69
   readonly property real barContentMarginScreen: 12
   readonly property real barEdgeRadius: 12
+  readonly property real barConcaveRadius: 69
 }

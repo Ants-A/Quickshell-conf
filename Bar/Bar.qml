@@ -39,8 +39,12 @@ Rectangle {
         startX: rightShape.width
         startY: 0
         
-        PathLine { x: 0; y: 0 }
-        PathLine { x: 0; y: rightShape.height }
+        PathLine { x: 80 * GlobalSize.scale; y: 0 }
+        PathCubic { 
+          x: 0; y: rightShape.height; 
+          control1X: 40  * GlobalSize.scale; control1Y: 0
+          control2X: 40  * GlobalSize.scale; control2Y: rightShape.height
+        } 
         PathLine { x: rightShape.width; y: rightShape.height }
         PathLine { x: rightShape.width; y: 0 }
       }
@@ -86,13 +90,17 @@ Rectangle {
         fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
         strokeColor: "transparent"
 
-        startX: leftShape.width
+        startX: 0
         startY: 0
         
+        PathLine { x: leftShape.width - 80 * GlobalSize.scale; y: 0 }
+        PathCubic { 
+          x: leftShape.width; y: leftShape.height; 
+          control1X: leftShape.width - 40 * GlobalSize.scale; control1Y: 0
+          control2X: leftShape.width - 40 * GlobalSize.scale; control2Y: leftShape.height
+        } 
+        PathLine { x: 0; y: rightShape.height }
         PathLine { x: 0; y: 0 }
-        PathLine { x: 0; y: leftShape.height }
-        PathLine { x: leftShape.width; y: leftShape.height }
-        PathLine { x: leftShape.width; y: 0 }
       }
     }
   }
