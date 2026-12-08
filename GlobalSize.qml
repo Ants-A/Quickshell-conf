@@ -16,9 +16,11 @@ QtObject {
   readonly property real clockFont: 22 * scale
 
   // Bar variables
-  readonly property real barHeight: 24 * scale
+  readonly property real barHeight: 28 * scale
   readonly property real barYMargin: 2 * scale
   readonly property real barRightWidth: 300 * scale
   readonly property real barLeftWidth: 300 * scale
   readonly property real barBackOpacity: 0.69
+  readonly property real barContentMarginScreen: 12
+  readonly property real barEdgeRadius: 12
 }

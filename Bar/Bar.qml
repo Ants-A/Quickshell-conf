@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
-
+import QtQuick.Shapes 1.12
+// Custom made
 import qs
 
 Rectangle {
@@ -24,14 +25,16 @@ Rectangle {
     }
     implicitWidth: GlobalSize.barRightWidth   
     color: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity) 
+    topLeftRadius: GlobalSize.barEdgeRadius
 
-    Text {
+    Text { // The clock 
       id: clockText
       anchors {
         right: parent.right
         verticalCenter: parent.verticalCenter
+        rightMargin: GlobalSize.barContentMarginScreen
       }
-      text: Qt.formatDateTime(clock.date, "hh|mm dd.MMM")
+      text: Qt.formatDateTime(clock.date, "hh mm   dd MMM")
       horizontalAlignment: Text.AlignRight
       verticalAlignment: Text.AlignHCenter
       font.pixelSize: GlobalSize.clockFont
@@ -39,6 +42,8 @@ Rectangle {
       color: Colors.primary
     }
   }
+
+
 
   Rectangle {
     id: left
@@ -50,5 +55,6 @@ Rectangle {
     }
     implicitWidth: GlobalSize.barLeftWidth   
     color: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity) 
+    topRightRadius: GlobalSize.barEdgeRadius
   }
 }
