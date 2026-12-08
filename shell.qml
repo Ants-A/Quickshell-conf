@@ -19,4 +19,26 @@ ShellRoot {
     target: "lock"
     function lock(): void {lock.locked = true;}
   }
+
+  Variants {
+    model: Quickshell.screens
+    
+    PanelWindow {
+      anchors {
+        bottom: true
+        left: true
+        right: true
+      }
+      WlrLayershell.layer: WlrLayer.Top
+      WlrLayershell.namespace: "qs-bar"
+      required property var modelData
+      screen: modelData
+      implicitHeight: GlobalSize.barHeight
+      color: "transparent"
+      
+      Bar {
+        id: bar
+      }
+    }
+  }
 }

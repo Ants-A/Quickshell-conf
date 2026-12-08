@@ -1,0 +1,24 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+
+QtObject {
+  readonly property real referenceWidth: 2560
+  readonly property real screenWidth: {
+    const screens = Quickshell.screens.values
+    return screens.length > 0 && screens[0].width > 0
+      ? screens[0].width
+      : referenceWidth
+  }
+  readonly property real scale: screenWidth / referenceWidth
+
+  //Font sizes
+  readonly property real clockFont: 22 * scale
+
+  // Bar variables
+  readonly property real barHeight: 24 * scale
+  readonly property real barYMargin: 2 * scale
+  readonly property real barRightWidth: 300 * scale
+  readonly property real barLeftWidth: 300 * scale
+  readonly property real barBackOpacity: 0.69
+}
