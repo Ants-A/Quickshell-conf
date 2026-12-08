@@ -24,8 +24,27 @@ Rectangle {
       bottom: root.bottom
     }
     implicitWidth: GlobalSize.barRightWidth   
-    color: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity) 
-    topLeftRadius: GlobalSize.barEdgeRadius
+    color: "transparent" 
+
+    Shape {
+      id: rightShape
+      anchors.fill: parent 
+      
+      preferredRendererType: Shape.CurveRenderer
+
+      ShapePath {
+        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
+        strokeColor: "transparent"
+
+        startX: rightShape.width
+        startY: 0
+        
+        PathLine { x: 0; y: 0 }
+        PathLine { x: 0; y: rightShape.height }
+        PathLine { x: rightShape.width; y: rightShape.height }
+        PathLine { x: rightShape.width; y: 0 }
+      }
+    }
 
     Text { // The clock 
       id: clockText
@@ -54,7 +73,27 @@ Rectangle {
       bottom: root.bottom
     }
     implicitWidth: GlobalSize.barLeftWidth   
-    color: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity) 
+    color: "transparent" 
     topRightRadius: GlobalSize.barEdgeRadius
+    
+    Shape {
+      id: leftShape
+      anchors.fill: parent 
+      
+      preferredRendererType: Shape.CurveRenderer
+
+      ShapePath {
+        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
+        strokeColor: "transparent"
+
+        startX: leftShape.width
+        startY: 0
+        
+        PathLine { x: 0; y: 0 }
+        PathLine { x: 0; y: leftShape.height }
+        PathLine { x: leftShape.width; y: leftShape.height }
+        PathLine { x: leftShape.width; y: 0 }
+      }
+    }
   }
 }
