@@ -10,14 +10,15 @@ Rectangle {
 
   visible: UPower.displayDevice.isLaptopBattery
   property var device: UPower.displayDevice
-  property real percent: (device?.percentage ?? 0) * 1.25 
+  property real percent: (device?.percentage ?? 0) * 1.25
   property real pct: Math.round(percent * 100)
   property bool charging: device?.state === UPowerDeviceState.Charging
+  property string text: (charging ? "󱐋" : "") + pct
 
   implicitWidth: GlobalSize.batteryWidth
   implicitHeight: GlobalSize.batteryHeight
   radius: GlobalSize.batteryRadius
-  color: "transparent"
+  color: Qt.alpha(Colors.background_dark, GlobalSize.batteryBackOpacity)
   clip: true
 
   Rectangle {
@@ -37,7 +38,7 @@ Rectangle {
 
   Text { //Text over area, where no battery charge
     id: percentageTextWhite
-    text: mainRect.pct
+    text: mainRect.text
     height: mainRect.height
     width: mainRect.width
     color: "white"
@@ -59,7 +60,7 @@ Rectangle {
 
     Text { //Text over area, where no battery charge
       id: percentageTextBlack
-      text: mainRect.pct
+      text: mainRect.text 
       height: mainRect.height
       width: mainRect.width
       color: "black"

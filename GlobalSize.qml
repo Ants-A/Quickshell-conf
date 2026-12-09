@@ -18,8 +18,8 @@ QtObject {
   // Bar variables
   readonly property real barHeight: 28 * scale
   readonly property real barYMargin: 2 * scale
-  readonly property real barRightWidth: 300 * scale
-  readonly property real barLeftWidth: 300 * scale
+  readonly property real barRightWidth: 400 * scale
+  readonly property real barLeftWidth: 400 * scale
   readonly property real barBackOpacity: 0.69
   readonly property real barContentMarginScreen: 12
   readonly property real barEdgeRadius: 12
@@ -30,4 +30,5 @@ QtObject {
   readonly property real batteryWidth: 50
   readonly property real batteryRadius: 12
   readonly property real batteryFontSize: 20
+  readonly property real batteryBackOpacity: 0.2
 }
