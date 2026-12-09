@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes 1.12
+import Quickshell.Services.Pipewire
 // Custom made
 import qs
 
@@ -14,6 +15,9 @@ Rectangle {
   SystemClock { 
     id: clock
     precision: SystemClock.Minutes
+  }
+  PwObjectTracker {
+    objects: [ Pipewire.defaultAudioSink ]
   }
 
   Rectangle {
@@ -58,6 +62,18 @@ Rectangle {
 
       Item { //Just to push stuff to the right
         Layout.fillWidth: true
+      }
+
+      Text {
+        id: muteIcon
+        Layout.bottomMargin: (GlobalSize.barHeight - contentHeight) / 2
+        Layout.topMargin: (GlobalSize.barHeight - contentHeight) / 2
+
+        text: "󰖁"
+        font.pixelSize: 20
+        font.bold: true
+        color: Colors.primary
+        visible: Pipewire.defaultAudioSink?.audio.muted ?? false
       }
 
       Battery {
