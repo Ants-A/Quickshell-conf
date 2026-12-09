@@ -24,4 +24,10 @@ QtObject {
   readonly property real barContentMarginScreen: 12
   readonly property real barEdgeRadius: 12
   readonly property real barConcaveRadius: 69
+
+  //Battery icon
+  readonly property real batteryHeight: 20
+  readonly property real batteryWidth: 50
+  readonly property real batteryRadius: 12
+  readonly property real batteryFontSize: 20
 }

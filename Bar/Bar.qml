@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import QtQuick.Layouts
 import QtQuick.Shapes 1.12
 // Custom made
 import qs
@@ -50,20 +51,32 @@ Rectangle {
       }
     }
 
-    Text { // The clock 
-      id: clockText
-      anchors {
-        right: parent.right
-        verticalCenter: parent.verticalCenter
-        rightMargin: GlobalSize.barContentMarginScreen
+    RowLayout{
+      id: rightRow
+      anchors.fill: parent
+      spacing: 12
+
+      Item { //Just to push stuff to the right
+        Layout.fillWidth: true
       }
-      text: Qt.formatDateTime(clock.date, "hh mm   dd MMM")
-      horizontalAlignment: Text.AlignRight
-      verticalAlignment: Text.AlignHCenter
-      font.pixelSize: GlobalSize.clockFont
-      font.bold: true
-      color: Colors.primary
-    }
+
+      Battery {
+        id: battery
+        Layout.bottomMargin: (GlobalSize.barHeight - GlobalSize.batteryHeight) / 2
+        Layout.topMargin: (GlobalSize.barHeight - GlobalSize.batteryHeight) / 2
+      }
+
+      Text { // The clock 
+        id: clockText
+        Layout.rightMargin: GlobalSize.barContentMarginScreen 
+        text: Qt.formatDateTime(clock.date, "hh mm   dd MMM")
+        horizontalAlignment: Text.AlignRight
+        verticalAlignment: Text.AlignHCenter
+        font.pixelSize: GlobalSize.clockFont
+        font.bold: true
+        color: Colors.primary
+      }
+    } 
   }
 
 
