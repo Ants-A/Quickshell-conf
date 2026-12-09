@@ -69,7 +69,9 @@ Rectangle {
       Text { // The clock 
         id: clockText
         Layout.rightMargin: GlobalSize.barContentMarginScreen 
-        text: Qt.formatDateTime(clock.date, "hh mm   dd MMM")
+        Layout.bottomMargin: (GlobalSize.barHeight - contentHeight) / 2
+        Layout.topMargin: (GlobalSize.barHeight - contentHeight) / 2
+        text: Qt.formatDateTime(clock.date, "hh/mm   dd MMM")
         horizontalAlignment: Text.AlignRight
         verticalAlignment: Text.AlignHCenter
         font.pixelSize: GlobalSize.clockFont
@@ -115,6 +117,10 @@ Rectangle {
         PathLine { x: 0; y: rightShape.height }
         PathLine { x: 0; y: 0 }
       }
+    }
+
+    SysPerf {
+      id: sysPerf
     }
   }
 }
