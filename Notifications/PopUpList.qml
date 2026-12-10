@@ -14,23 +14,24 @@ PanelWindow {
   anchors {
     right: true
     bottom: true
-    top: true
   }
 
   color: "transparent"
   implicitWidth: GlobalSize.notWidth + GlobalSize.notRightMargin
+  implicitHeight: notList.height
   exclusionMode: ExclusionMode.Ignore
 
   ListView {
+    id: notList
     model: NotServer.server.trackedNotifications 
     anchors {
-      top: parent.top
       bottom: parent.bottom
       right: parent.right
       bottomMargin: GlobalSize.notBottomMargin
       rightMargin: GlobalSize.notRightMargin
     }
     implicitWidth: GlobalSize.notWidth
+    implicitHeight: contentHeight + GlobalSize.notBottomMargin
     clip: false
 
     verticalLayoutDirection: ListView.BottomToTop

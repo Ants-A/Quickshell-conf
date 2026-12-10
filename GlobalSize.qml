@@ -38,11 +38,16 @@ QtObject {
   readonly property real sysPillRadius: 10 * scale
 
   //Notifications
-  readonly property real notWidth: 400 * scale
+  readonly property real notWidth: 350 * scale
   readonly property real notHeight: 100 * scale
   readonly property real notRightMargin: 17 * scale
   readonly property real notBottomMargin: 44 * scale
   readonly property real notRadius: 12 * scale
   readonly property real notOpacity: 0.8
   readonly property real notSpacing: 12
+  readonly property real notIconSize: 48
+  readonly property real notTitleSize: 20
+  readonly property real notBodySize: 16
+  readonly property real notBodyYMargin: 8
+  readonly property real notBodyXMargin: 16
 }
