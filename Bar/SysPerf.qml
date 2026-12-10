@@ -33,7 +33,6 @@ RowLayout{
       horizontalAlignment: Text.AlignRight
       verticalAlignment: Text.AlignHCenter
       font.pixelSize: GlobalSize.sysFontSize
-      font.bold: true
       color: Colors.primary
     }
   }
@@ -59,7 +58,6 @@ RowLayout{
       horizontalAlignment: Text.AlignRight
       verticalAlignment: Text.AlignHCenter
       font.pixelSize: GlobalSize.sysFontSize
-      font.bold: true
       color: Colors.primary
     }
   }
@@ -85,7 +83,6 @@ RowLayout{
       horizontalAlignment: Text.AlignRight
       verticalAlignment: Text.AlignHCenter
       font.pixelSize: GlobalSize.sysFontSize
-      font.bold: true
       font.family: "Symbols Nerd Font"
       color: Colors.primary
     }

@@ -5,7 +5,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import "./Bar"
 import "./Lock"
-import "./PopUps"
+import "./Popups"
 import "./Notifications"
 
 ShellRoot {
@@ -39,6 +39,14 @@ ShellRoot {
       Bar {
         id: bar
       }
+    }
+  }
+
+  Variants {
+    model: Quickshell.screens
+
+    PopUpList {
+      id: popUpList
     }
   }
 }

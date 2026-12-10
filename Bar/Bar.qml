@@ -87,7 +87,7 @@ Rectangle {
         Layout.rightMargin: GlobalSize.barContentMarginScreen 
         Layout.bottomMargin: (GlobalSize.barHeight - contentHeight) / 2
         Layout.topMargin: (GlobalSize.barHeight - contentHeight) / 2
-        text: Qt.formatDateTime(clock.date, "hh/mm   dd MMM")
+        text: Qt.formatDateTime(clock.date, "hh:mm   dd MMM")
         horizontalAlignment: Text.AlignRight
         verticalAlignment: Text.AlignHCenter
         font.pixelSize: GlobalSize.clockFont
