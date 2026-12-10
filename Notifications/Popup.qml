@@ -98,6 +98,7 @@ Rectangle {
     id: mouseArea
     anchors.fill: parent
     hoverEnabled: true
+    z: -1
     onClicked: {
       if (root.modelData.actions.length === 1) {
         root.modelData.actions[0].invoke()
