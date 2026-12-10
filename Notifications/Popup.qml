@@ -95,7 +95,9 @@ Rectangle {
   }
 
   MouseArea {
+    id: mouseArea
     anchors.fill: parent
+    hoverEnabled: true
     onClicked: {
       if (root.modelData.actions.length === 1) {
         root.modelData.actions[0].invoke()
@@ -109,7 +111,23 @@ Rectangle {
     repeat: false
     interval: 5000
     onTriggered: {
-      root.modelData.expire()
+      if (mouseArea.containsMouse){
+        mouseOverTimer.running = true;
+      }
+      else {
+        root.modelData.expire()
+      }
+    }
+  }
+
+  Timer { //Makes it, so notification stays when mouse over
+    id: mouseOverTimer
+    interval: 100
+    repeat: true 
+    onTriggered: {
+      if (!mouseArea.containsMouse){
+        root.modelData.expire()
+      }
     }
   }
 }
