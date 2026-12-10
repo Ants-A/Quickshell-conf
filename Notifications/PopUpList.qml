@@ -18,7 +18,7 @@ PanelWindow {
   }
 
   color: "transparent"
-  implicitWidth: GlobalSize.notWidth
+  implicitWidth: GlobalSize.notWidth + GlobalSize.notRightMargin
   exclusionMode: ExclusionMode.Ignore
 
   ListView {
@@ -30,7 +30,7 @@ PanelWindow {
       bottomMargin: GlobalSize.notBottomMargin
       rightMargin: GlobalSize.notRightMargin
     }
-    implicitWidth: parent.width
+    implicitWidth: GlobalSize.notWidth
     clip: false
 
     verticalLayoutDirection: ListView.BottomToTop
