@@ -8,6 +8,7 @@ Rectangle {
   id: root
 
   required property Notification modelData
+  property bool multiAction: modelData.actions.length > 1 
 
   implicitWidth: GlobalSize.notWidth
   implicitHeight: contentRow.height
@@ -62,12 +63,16 @@ Rectangle {
         font.pixelSize: GlobalSize.notBodySize
         wrapMode: Text.Wrap
       }
+
     }
   }
 
   MouseArea {
     anchors.fill: parent
     onClicked: {
+      if (root.modelData.actions.length === 1) {
+        root.modelData.actions[0].invoke()
+      }
       root.modelData.dismiss()
     }
   }
