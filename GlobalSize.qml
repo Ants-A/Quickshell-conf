@@ -50,4 +50,8 @@ QtObject {
   readonly property real notBodySize: 16
   readonly property real notBodyYMargin: 8
   readonly property real notBodyXMargin: 16
+  readonly property real notButtonRound: 4
+  readonly property real notButtonWidth: 64
+  readonly property real notButtonHeight: 28
+  readonly property real notBorderWidth: 2
 }

@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell.Services.Notifications
 import qs
@@ -64,6 +65,32 @@ Rectangle {
         wrapMode: Text.Wrap
       }
 
+      RowLayout {
+        Repeater { 
+          model: root.modelData.actions
+          delegate: RoundButton {
+            id: actionBtn
+            required property NotificationAction modelData
+            Layout.preferredWidth: GlobalSize.notButtonWidth
+            Layout.preferredHeight: GlobalSize.notButtonHeight
+            Layout.bottomMargin: GlobalSize.notBodyYMargin
+
+            background: Rectangle {
+              anchors.fill: parent
+              color: actionBtn.hovered ? Colors.primary : Colors.secondary
+              border.width: GlobalSize.notBorderWidth
+              border.color: actionBtn.hovered ? Colors.primary_container : Colors.primary
+              radius: GlobalSize.notButtonRound
+            }
+
+            text: modelData.text 
+            onClicked: {
+              modelData.invoke()
+            }
+            visible: root.multiAction
+          }
+        } 
+      }
     }
   }
 
