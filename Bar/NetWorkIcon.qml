@@ -5,6 +5,9 @@ import qs
 
 Text {
   text: {
+    if (NetWorkInfo.curDevice.type == DeviceType.Wired){
+      return "󰈀"
+    }
     if (!Networking.wifiEnabled || NetWorkInfo.curNetwork == null || NetWorkInfo.curNetwork.state == ConnectionState.Disconnected){
       return "󰤭"
     }
