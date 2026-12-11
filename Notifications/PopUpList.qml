@@ -14,12 +14,14 @@ PanelWindow {
   anchors {
     right: true
     bottom: true
+    top: true
   }
 
   color: "transparent"
   implicitWidth: GlobalSize.notWidth + GlobalSize.notRightMargin
   implicitHeight: notList.height
   exclusionMode: ExclusionMode.Ignore
+  mask: Region { item: notList }
 
   ListView {
     id: notList
@@ -39,6 +41,18 @@ PanelWindow {
 
     delegate: Popup {
       id: popUp 
+    }
+
+    add: Transition {
+      NumberAnimation { properties: "x,y"; from: 100; duration: 120 }
+    }
+
+    addDisplaced: Transition {
+      NumberAnimation { properties: "x,y"; duration: 220 }
+    }
+
+    removeDisplaced: Transition {
+      NumberAnimation { properties: "x,y"; duration: 220 }
     }
   }
 }
