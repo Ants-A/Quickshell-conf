@@ -24,8 +24,8 @@ WlSessionLock {
     GaussianBlur {
       anchors.fill: wallpaper
       source: wallpaper
-      radius: 32
-      samples: 32
+      radius: GlobalSize.lockBlurRadius
+      samples: GlobalSize.lockBlurSamples
     }
     color: "#000000"
 
@@ -35,22 +35,22 @@ WlSessionLock {
       anchors {
         horizontalCenter: parent.horizontalCenter
         bottom: parent.bottom
-        bottomMargin: 52
+        bottomMargin: GlobalSize.lockBottomMargin
       }
       focus: true
       background: Rectangle {
         color: Colors.background
-        border.width: 5
+        border.width: GlobalSize.lockBorderWidth
         border.color: Colors.on_primary
-        radius: 30
+        radius: GlobalSize.lockRadius
       }
-      font.pixelSize: 36
+      font.pixelSize: GlobalSize.lockFontSize
       placeholderTextColor: Colors.primary
-      rightPadding: 52
-      leftPadding: 52
+      rightPadding: GlobalSize.lockPadding
+      leftPadding: GlobalSize.lockPadding
       placeholderText: "Don't touch it"
-      width: 512
-      height: 81
+      width: GlobalSize.lockWidth
+      height: GlobalSize.lockHeight
       color: Colors.primary
       echoMode: TextInput.Password
       onTextChanged: placeholderTextColor = Colors.primary

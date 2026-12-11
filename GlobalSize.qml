@@ -16,6 +16,7 @@ QtObject {
   readonly property real clockFont: 22 * scale
   readonly property real batteryFontSize: 20 * scale
   readonly property real sysFontSize: 18 * scale
+  readonly property real lockFontSize: 24 * scale
 
   // Bar variables
   readonly property real barHeight: 28 * scale
@@ -54,4 +55,14 @@ QtObject {
   readonly property real notButtonWidth: 64 * scale
   readonly property real notButtonHeight: 28 * scale
   readonly property real notBorderWidth: 2 * scale
+
+  //Lock screen
+  readonly property real lockWidth: 400 * scale
+  readonly property real lockHeight: 60 * scale 
+  readonly property real lockRadius: 16 * scale
+  readonly property real lockBorderWidth: 3 * scale 
+  readonly property real lockBottomMargin: 36 * scale 
+  readonly property real lockBlurRadius: 32 * scale 
+  readonly property real lockBlurSamples: 32 * scale 
+  readonly property real lockPadding: 36 * scale 
 }
