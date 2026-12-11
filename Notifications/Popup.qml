@@ -10,6 +10,7 @@ Rectangle {
 
   required property Notification modelData
   property bool multiAction: modelData.actions.length > 1 
+  property bool imageVisible: false
 
   implicitWidth: GlobalSize.notWidth
   implicitHeight: contentRow.height
@@ -29,16 +30,18 @@ Rectangle {
       asynchronous: true
       source: {
         if (root.modelData.image != "") {
+          root.imageVisible = true
           return root.modelData.image
         }
         else if (root.modelData.appIcon != "") {
+          root.imageVisible = true
           return root.modelData.appIcon 
         }
         else {
           return ""
         }
       }
-      visible: source !== ""
+      visible: source != ""
     }
 
     ColumnLayout {
@@ -47,6 +50,7 @@ Rectangle {
 
       Text { //Title
         Layout.topMargin:  GlobalSize.notBodyYMargin
+        Layout.leftMargin: root.imageVisible ? 0 : GlobalSize.notBodyXMargin
         Layout.preferredWidth: GlobalSize.notWidth - 2 * GlobalSize.notBodyXMargin - GlobalSize.notIconSize
         text: root.modelData.summary 
         color: "white"
@@ -58,6 +62,7 @@ Rectangle {
 
       Text { //Body
         Layout.bottomMargin: GlobalSize.notBodyYMargin
+        Layout.leftMargin: root.imageVisible ? 0 : GlobalSize.notBodyXMargin
         Layout.preferredWidth: GlobalSize.notWidth - 2 * GlobalSize.notBodyXMargin - GlobalSize.notIconSize
         text: root.modelData.body
         color: "white"

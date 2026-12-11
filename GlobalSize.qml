@@ -22,7 +22,7 @@ QtObject {
   readonly property real barYMargin: 2 * scale
   readonly property real barRightWidth: 450 * scale
   readonly property real barLeftWidth: 450 * scale
-  readonly property real barBackOpacity: 0.8 * scale
+  readonly property real barBackOpacity: 0.7 * scale
   readonly property real barContentMarginScreen: 12 * scale
   readonly property real barEdgeRadius: 12 * scale
   readonly property real barConcaveRadius: 69 * scale
