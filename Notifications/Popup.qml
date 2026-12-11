@@ -47,7 +47,7 @@ Rectangle {
 
       Text { //Title
         Layout.topMargin:  GlobalSize.notBodyYMargin
-        Layout.preferredWidth: GlobalSize.notWidth - 2 * GlobalSize.notBodyXMargin
+        Layout.preferredWidth: GlobalSize.notWidth - 2 * GlobalSize.notBodyXMargin - GlobalSize.notIconSize
         text: root.modelData.summary 
         color: "white"
         style: Text.Outline
@@ -58,7 +58,7 @@ Rectangle {
 
       Text { //Body
         Layout.bottomMargin: GlobalSize.notBodyYMargin
-        Layout.preferredWidth: GlobalSize.notWidth - 2 * GlobalSize.notBodyXMargin
+        Layout.preferredWidth: GlobalSize.notWidth - 2 * GlobalSize.notBodyXMargin - GlobalSize.notIconSize
         text: root.modelData.body
         color: "white"
         font.pixelSize: GlobalSize.notBodySize

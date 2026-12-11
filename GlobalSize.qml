@@ -43,15 +43,15 @@ QtObject {
   readonly property real notRightMargin: 17 * scale
   readonly property real notBottomMargin: 44 * scale
   readonly property real notRadius: 12 * scale
-  readonly property real notOpacity: 0.8
-  readonly property real notSpacing: 12
-  readonly property real notIconSize: 48
-  readonly property real notTitleSize: 20
-  readonly property real notBodySize: 16
-  readonly property real notBodyYMargin: 8
-  readonly property real notBodyXMargin: 16
-  readonly property real notButtonRound: 4
-  readonly property real notButtonWidth: 64
-  readonly property real notButtonHeight: 28
-  readonly property real notBorderWidth: 2
+  readonly property real notOpacity: 0.8 * scale
+  readonly property real notSpacing: 12 * scale
+  readonly property real notIconSize: 48 * scale
+  readonly property real notTitleSize: 18 * scale
+  readonly property real notBodySize: 14 * scale
+  readonly property real notBodyYMargin: 8 * scale
+  readonly property real notBodyXMargin: 16 * scale
+  readonly property real notButtonRound: 4 * scale
+  readonly property real notButtonWidth: 64 * scale
+  readonly property real notButtonHeight: 28 * scale
+  readonly property real notBorderWidth: 2 * scale
 }
