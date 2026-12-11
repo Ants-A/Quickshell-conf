@@ -60,9 +60,8 @@ QtObject {
   readonly property real lockWidth: 400 * scale
   readonly property real lockHeight: 60 * scale 
   readonly property real lockRadius: 16 * scale
-  readonly property real lockBorderWidth: 3 * scale 
   readonly property real lockBottomMargin: 36 * scale 
-  readonly property real lockBlurRadius: 32 * scale 
-  readonly property real lockBlurSamples: 32 * scale 
+  readonly property real lockBlurRadius: 24 * scale 
+  readonly property real lockBlurSamples: 24 * scale 
   readonly property real lockPadding: 36 * scale 
 }

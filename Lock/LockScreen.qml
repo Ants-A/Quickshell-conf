@@ -40,8 +40,6 @@ WlSessionLock {
       focus: true
       background: Rectangle {
         color: Colors.background
-        border.width: GlobalSize.lockBorderWidth
-        border.color: Colors.on_primary
         radius: GlobalSize.lockRadius
       }
       font.pixelSize: GlobalSize.lockFontSize
