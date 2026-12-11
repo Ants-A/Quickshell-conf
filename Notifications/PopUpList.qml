@@ -38,7 +38,7 @@ PanelWindow {
     spacing: GlobalSize.notSpacing
 
     delegate: Popup {
-       
+      id: popUp 
     }
   }
 }

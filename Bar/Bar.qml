@@ -82,9 +82,8 @@ Rectangle {
         Layout.topMargin: (GlobalSize.barHeight - GlobalSize.batteryHeight) / 2
       }
 
-      Text { // The clock 
+      Text { // The clock and date
         id: clockText
-        Layout.rightMargin: GlobalSize.barContentMarginScreen 
         Layout.bottomMargin: (GlobalSize.barHeight - contentHeight) / 2
         Layout.topMargin: (GlobalSize.barHeight - contentHeight) / 2
         text: Qt.formatDateTime(clock.date, "hh:mm   dd MMM")
@@ -93,6 +92,10 @@ Rectangle {
         font.pixelSize: GlobalSize.clockFont
         font.bold: true
         color: Colors.primary
+      }
+
+      NetWorkIcon {
+        Layout.rightMargin: GlobalSize.barContentMarginScreen 
       }
     } 
   }
