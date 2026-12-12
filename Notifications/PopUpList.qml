@@ -8,51 +8,57 @@ import Quickshell.Wayland
 
 import qs
 
-PanelWindow {
-  id: root
+Variants{
+  model: Quickshell.screens
 
-  anchors {
-    right: true
-    bottom: true
-    top: true
-  }
+  PanelWindow {
+    id: root
+    required property var modelData
 
-  color: "transparent"
-  implicitWidth: GlobalSize.notWidth + GlobalSize.notRightMargin
-  implicitHeight: notList.height
-  exclusionMode: ExclusionMode.Ignore
-  mask: Region { item: notList }
-
-  ListView {
-    id: notList
-    model: NotServer.server.trackedNotifications 
     anchors {
-      bottom: parent.bottom
-      right: parent.right
-      bottomMargin: GlobalSize.notBottomMargin
-      rightMargin: GlobalSize.notRightMargin
-    }
-    implicitWidth: GlobalSize.notWidth
-    implicitHeight: contentHeight + GlobalSize.notBottomMargin
-    clip: false
-
-    verticalLayoutDirection: ListView.BottomToTop
-    spacing: GlobalSize.notSpacing
-
-    delegate: Popup {
-      id: popUp 
+      right: true
+      bottom: true
+      top: true
     }
 
-    add: Transition {
-      NumberAnimation { properties: "x,y"; from: 100; duration: 120 }
-    }
+    color: "transparent"
+    screen: modelData
+    implicitWidth: GlobalSize.notWidth + GlobalSize.notRightMargin
+    implicitHeight: notList.height
+    exclusionMode: ExclusionMode.Ignore
+    mask: Region { item: notList }
 
-    addDisplaced: Transition {
-      NumberAnimation { properties: "x,y"; duration: 220 }
-    }
+    ListView {
+      id: notList
+      model: NotServer.server.trackedNotifications 
+      anchors {
+        bottom: parent.bottom
+        right: parent.right
+        bottomMargin: GlobalSize.notBottomMargin
+        rightMargin: GlobalSize.notRightMargin
+      }
+      implicitWidth: GlobalSize.notWidth
+      implicitHeight: contentHeight + GlobalSize.notBottomMargin
+      clip: false
 
-    removeDisplaced: Transition {
-      NumberAnimation { properties: "x,y"; duration: 220 }
+      verticalLayoutDirection: ListView.BottomToTop
+      spacing: GlobalSize.notSpacing
+
+      delegate: Popup {
+        id: popUp 
+      }
+
+      add: Transition {
+        NumberAnimation { properties: "x,y"; from: 100; duration: 120 }
+      }
+
+      addDisplaced: Transition {
+        NumberAnimation { properties: "x,y"; duration: 220 }
+      }
+
+      removeDisplaced: Transition {
+        NumberAnimation { properties: "x,y"; duration: 220 }
+      }
     }
   }
 }
