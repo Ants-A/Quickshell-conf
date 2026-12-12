@@ -14,7 +14,8 @@ Variants{
   PanelWindow {
     id: root
     required property var modelData
-
+    screen: modelData
+    
     anchors {
       right: true
       bottom: true
@@ -22,11 +23,21 @@ Variants{
     }
 
     color: "transparent"
-    screen: modelData
-    implicitWidth: GlobalSize.notWidth + GlobalSize.notRightMargin
+    implicitWidth: GlobalSize.notWidth + GlobalSize.notRightMargin + 100 //Some extra of spring animation
     implicitHeight: notList.height
     exclusionMode: ExclusionMode.Ignore
-    mask: Region { item: notList }
+    mask: Region { item: maskArea }
+
+    Item {
+      id: maskArea
+      anchors {
+        left: notList.left
+        right: notList.right
+        bottom: notList.bottom
+      }
+      height: notList.contentHeight
+    }
+
 
     ListView {
       id: notList
@@ -34,11 +45,11 @@ Variants{
       anchors {
         bottom: parent.bottom
         right: parent.right
+        top: parent.top
         bottomMargin: GlobalSize.notBottomMargin
         rightMargin: GlobalSize.notRightMargin
       }
       implicitWidth: GlobalSize.notWidth
-      implicitHeight: contentHeight + GlobalSize.notBottomMargin
       clip: false
 
       verticalLayoutDirection: ListView.BottomToTop
@@ -49,15 +60,32 @@ Variants{
       }
 
       add: Transition {
-        NumberAnimation { properties: "x,y"; from: 100; duration: 120 }
+        id: addTrans
+        PropertyAction { property: "y"; value: addTrans.ViewTransition.destination.y }
+        PropertyAction { property: "x"; value: GlobalSize.notWidth }
+        SpringAnimation { 
+          property: "x" 
+          from: GlobalSize.notWidth 
+          duration: 120 
+          spring: 5
+          damping: 0.25
+        }
+      }
+      remove: Transition {
+        NumberAnimation { 
+          property: "x" 
+          to: 500 
+          duration: 120 
+        }
       }
 
-      addDisplaced: Transition {
-        NumberAnimation { properties: "x,y"; duration: 220 }
-      }
-
-      removeDisplaced: Transition {
-        NumberAnimation { properties: "x,y"; duration: 220 }
+      displaced: Transition {
+        SpringAnimation { 
+          properties: "y" 
+          duration: 220 
+          spring: 8
+          damping: 0.25
+        }
       }
     }
   }
