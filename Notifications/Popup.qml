@@ -58,6 +58,7 @@ Rectangle {
         styleColor: Colors.primary
         font.pixelSize: GlobalSize.notTitleSize
         wrapMode: Text.Wrap
+        maximumLineCount: GlobalSize.notTitleMaxLines
       }
 
       Text { //Body
@@ -68,6 +69,7 @@ Rectangle {
         color: "white"
         font.pixelSize: GlobalSize.notBodySize
         wrapMode: Text.Wrap
+        maximumLineCount: GlobalSize.notBodyMaxLines
       }
 
       RowLayout {

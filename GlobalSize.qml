@@ -55,6 +55,8 @@ QtObject {
   readonly property real notButtonWidth: 64 * scale
   readonly property real notButtonHeight: 28 * scale
   readonly property real notBorderWidth: 2 * scale
+  readonly property real notTitleMaxLines: 2
+  readonly property real notBodyMaxLines: 4
 
   //Lock screen
   readonly property real lockWidth: 400 * scale
