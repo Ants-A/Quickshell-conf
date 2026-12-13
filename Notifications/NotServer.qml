@@ -23,6 +23,7 @@ Singleton {
 
     onNotification: n => {
       n.tracked = true
+      Quickshell.execDetached(["paplay", "/usr/share/sounds/freedesktop/stereo/message.oga"])
     }
   } 
 }
