@@ -80,11 +80,10 @@ Variants{
       }
 
       displaced: Transition {
-        SpringAnimation { 
+        NumberAnimation { 
           properties: "y" 
           duration: 220 
-          spring: 8
-          damping: 0.25
+          easing.type: Easing.InQuint
         }
       }
     }
