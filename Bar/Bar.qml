@@ -44,11 +44,11 @@ Rectangle {
         startX: rightShape.width
         startY: 0
         
-        PathLine { x: 80 * GlobalSize.scale; y: 0 }
+        PathLine { x: GlobalSize.barConcaveRadius * GlobalSize.scale; y: 0 }
         PathCubic { 
           x: 0; y: rightShape.height; 
-          control1X: 40  * GlobalSize.scale; control1Y: 0
-          control2X: 40  * GlobalSize.scale; control2Y: rightShape.height
+          control1X: GlobalSize.barConcaveRadius/2  * GlobalSize.scale; control1Y: 0
+          control2X: GlobalSize.barConcaveRadius/2  * GlobalSize.scale; control2Y: rightShape.height
         } 
         PathLine { x: rightShape.width; y: rightShape.height }
         PathLine { x: rightShape.width; y: 0 }
@@ -127,11 +127,11 @@ Rectangle {
         startX: 0
         startY: 0
         
-        PathLine { x: leftShape.width - 80 * GlobalSize.scale; y: 0 }
+        PathLine { x: leftShape.width - GlobalSize.barConcaveRadius * GlobalSize.scale; y: 0 }
         PathCubic { 
           x: leftShape.width; y: leftShape.height; 
-          control1X: leftShape.width - 40 * GlobalSize.scale; control1Y: 0
-          control2X: leftShape.width - 40 * GlobalSize.scale; control2Y: leftShape.height
+          control1X: leftShape.width - GlobalSize.barConcaveRadius/2 * GlobalSize.scale; control1Y: 0
+          control2X: leftShape.width - GlobalSize.barConcaveRadius/2 * GlobalSize.scale; control2Y: leftShape.height
         } 
         PathLine { x: 0; y: rightShape.height }
         PathLine { x: 0; y: 0 }

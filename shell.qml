@@ -7,6 +7,7 @@ import "./Bar"
 import "./Lock"
 import "./Popups"
 import "./Notifications"
+import "./PopUpBars"
 
 ShellRoot {
   id: toplevel
@@ -42,11 +43,18 @@ ShellRoot {
     }
   }
 
-  Variants {
+  Variants { //Notification list
     model: Quickshell.screens
 
     PopUpList {
       id: popUpList
+    }
+  }
+  Variants { //Right bar
+    model: Quickshell.screens
+
+    RightBar {
+      id: rightBar
     }
   }
 }

@@ -26,7 +26,7 @@ QtObject {
   readonly property real barBackOpacity: 0.7 
   readonly property real barContentMarginScreen: 12 * scale
   readonly property real barEdgeRadius: 12 * scale
-  readonly property real barConcaveRadius: 69 * scale
+  readonly property real barConcaveRadius: 80 * scale
 
   //Battery icon
   readonly property real batteryHeight: 20 * scale
@@ -66,4 +66,11 @@ QtObject {
   readonly property real lockBlurRadius: 24  
   readonly property real lockBlurSamples: 24 
   readonly property real lockPadding: 36 * scale 
+
+  // Right bar
+  readonly property real rightBarScanWidth: 18 * scale
+  readonly property real rightBarScanHeight: 500 * scale
+  readonly property real rightBarWidth: 160 * scale
+  readonly property real rightBarHeight: 700 * scale
+  readonly property real rightBarConcaveRadius: 100 * scale
 }

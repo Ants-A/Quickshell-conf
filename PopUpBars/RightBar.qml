@@ -1,0 +1,76 @@
+import Quickshell
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Shapes 1.12
+import Quickshell.Io
+import Quickshell.Wayland
+import qs
+
+
+PanelWindow {
+  id: root
+  required property var modelData
+  screen: modelData
+  anchors {
+    right: true
+  }
+  implicitWidth: 0
+  implicitHeight: 0
+
+  function open() {
+    popUp.implicitWidth = GlobalSize.rightBarWidth
+    popUp.implicitHeight = GlobalSize.rightBarHeight
+  }
+
+  function close () {
+    popUp.implicitWidth = GlobalSize.rightBarScanWidth
+    popUp.implicitHeight = GlobalSize.rightBarScanHeight
+  }
+  
+  PopupWindow {
+    id: popUp
+    anchor.window: root
+    anchor.rect.x: -GlobalSize.rightBarScanWidth / 2
+    anchor.rect.y: -implicitHeight / 2
+
+    implicitHeight: GlobalSize.rightBarScanHeight  
+    implicitWidth: GlobalSize.rightBarScanWidth
+    color: "transparent"
+    visible: true
+
+    Shape {
+      id: shape
+      anchors.fill: parent 
+      
+      preferredRendererType: Shape.CurveRenderer
+
+      ShapePath {
+        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
+        strokeColor: "transparent"
+
+        startX: popUp.width
+        startY: 0
+        
+        PathCubic { 
+          x: GlobalSize.rightBarScanWidth; y: GlobalSize.rightBarConcaveRadius; 
+          control1X: popUp.width; control1Y: GlobalSize.rightBarConcaveRadius/2
+          control2X: GlobalSize.rightBarScanWidth; control2Y: GlobalSize.rightBarConcaveRadius/2
+        } 
+        PathLine { x: GlobalSize.rightBarScanWidth; y: popUp.height - GlobalSize.rightBarConcaveRadius }
+        PathCubic { 
+          x: popUp.width; y: popUp.height; 
+          control1X: GlobalSize.rightBarScanWidth; control1Y: popUp.height - GlobalSize.rightBarConcaveRadius/2
+          control2X: popUp.width; control2Y: popUp.height - GlobalSize.rightBarConcaveRadius/2
+        } 
+        PathLine { x: popUp.width; y: 0 }
+      }
+    }
+
+    MouseArea {
+      anchors.fill: parent
+      hoverEnabled: true
+      onEntered: open()
+      onExited: close()
+    }
+  }
+}
