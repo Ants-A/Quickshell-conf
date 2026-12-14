@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Shapes 1.12
 import Quickshell.Io
 import Quickshell.Wayland
+import QtQuick.Controls
 import qs
 
 
@@ -44,13 +45,19 @@ PanelWindow {
       
       preferredRendererType: Shape.CurveRenderer
 
+      HoverHandler {
+        onHoveredChanged: {
+          hovered ? root.open() : root.close()
+        }
+      }
+
       ShapePath {
         fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
         strokeColor: "transparent"
 
         startX: popUp.width
         startY: 0
-        
+
         PathCubic { 
           x: GlobalSize.rightBarScanWidth; y: GlobalSize.rightBarConcaveRadius; 
           control1X: popUp.width; control1Y: GlobalSize.rightBarConcaveRadius/2
@@ -64,13 +71,30 @@ PanelWindow {
         } 
         PathLine { x: popUp.width; y: 0 }
       }
-    }
 
-    MouseArea {
-      anchors.fill: parent
-      hoverEnabled: true
-      onEntered: open()
-      onExited: close()
+      ColumnLayout {
+        id: buttonColumn
+        anchors {
+          fill: parent
+          topMargin: GlobalSize.rightBarConcaveRadius
+          bottomMargin: GlobalSize.rightBarConcaveRadius
+          leftMargin: GlobalSize.rightBarScanWidth
+        }
+        spacing: GlobalSize.rightBarButtonSpacing
+
+        RightButton {
+          _text: "⏻ "
+          command: "poweroff"
+        }
+        RightButton {
+          _text: "󰖔 "
+          command: "systemctl sleep"
+        }
+        RightButton {
+          _text: " "
+          command: "reboot"
+        }
+      }
     }
   }
 }
