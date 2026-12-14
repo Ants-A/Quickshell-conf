@@ -29,7 +29,7 @@ RowLayout{
         centerIn: parent
       }
       text: 
-        "󰍛 " + Math.round(SysStats.cpuUsage).toString().padStart(2, " ") + "%"
+        "󰍛 &nbsp;<b>" + Math.round(SysStats.cpuUsage).toString().padStart(2, " ") + "%<b>"
       horizontalAlignment: Text.AlignRight
       verticalAlignment: Text.AlignHCenter
       font.pixelSize: GlobalSize.sysFontSize
@@ -54,7 +54,7 @@ RowLayout{
         centerIn: parent
       }
       text: 
-        "󰢮  " + Math.round(SysStats.gpuUsage).toString().padStart(2, " ") + "%"
+        "󰢮  &nbsp;<b>" + Math.round(SysStats.gpuUsage).toString().padStart(2, " ") + "%<b>"
       horizontalAlignment: Text.AlignRight
       verticalAlignment: Text.AlignHCenter
       font.pixelSize: GlobalSize.sysFontSize
@@ -79,7 +79,7 @@ RowLayout{
         centerIn: parent
       }
       text: 
-        "\uefc5  " + SysStats.memUsedGb.toFixed(1) + " GB"
+        "\uefc5  &nbsp;<b>" + SysStats.memUsedGb.toFixed(1) + " GB<b>"
       horizontalAlignment: Text.AlignRight
       verticalAlignment: Text.AlignHCenter
       font.pixelSize: GlobalSize.sysFontSize
