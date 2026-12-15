@@ -103,9 +103,24 @@ PanelWindow {
           _text: "󰖔 "
           command: "systemctl sleep"
         }
+        Image {
+          id: icon
+          fillMode: Image.PreserveAspectFit
+          Layout.preferredHeight: GlobalSize.rightBarIconSize
+          Layout.fillWidth: true
+          Layout.leftMargin: GlobalSize.rightBarButtonXMargins
+          Layout.rightMargin: GlobalSize.rightBarButtonXMargins
+
+          source: "/home/ant/.config/quickshell/assets/Raven.webp"
+          asynchronous: true
+        }
         RightButton {
-          _text: " "
+          _text: ""
           command: "reboot"
+        }
+        RightButton {
+          _text: "󰌾"
+          command: "qs ipc call lock lock"
         }
       }
     }
