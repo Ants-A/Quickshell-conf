@@ -39,6 +39,19 @@ PanelWindow {
     color: "transparent"
     visible: true
 
+    Behavior on implicitWidth {
+      SpringAnimation { 
+        spring: 30
+        damping: 1
+        epsilon: 0.5
+      }
+    }
+    Behavior on implicitHeight {
+      NumberAnimation { 
+        duration: 120 
+      }
+    }
+
     Shape {
       id: shape
       anchors.fill: parent 
