@@ -17,6 +17,7 @@ PanelWindow {
   }
   implicitWidth: 0
   implicitHeight: 0
+  color: "transparent"
 
   function open() {
     popUp.implicitWidth = GlobalSize.rightBarWidth

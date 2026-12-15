@@ -57,4 +57,11 @@ ShellRoot {
       id: rightBar
     }
   }
+  Variants { //Left bar
+    model: Quickshell.screens
+
+    LeftBar {
+      id: leftBar
+    }
+  }
 }
