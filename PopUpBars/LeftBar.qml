@@ -7,10 +7,10 @@ import Quickshell.Wayland
 import QtQuick.Controls
 import qs
 
-
 PanelWindow {
   id: root
   required property var modelData
+  property var device: ""
   property var curBrightness: 100
   property var maxBrightness
   screen: modelData
@@ -35,24 +35,30 @@ PanelWindow {
     Quickshell.execDetached(["brightnessctl", "-c", "backlight", "set", `${value}%`])
   }
   
-  onCurBrightnessChanged: changeBrightness(brightnessSlider.value)
-
   Process {
-    id: curBright
-    command: ["brightnessctl", "g"]
-    stdout: StdioCollector {
-      onStreamFinished: root.curBrightness = Math.round(Number(text.trim()) / root.maxBrightness * 100)
-    }
-  }
-  Process {
-    id: maxBright
-    command: ["brightnessctl", "m"]
+    id: curDevice
+    command: ["ls", "/sys/class/backlight/"]
     running: true
     stdout: StdioCollector {
-      onStreamFinished: {
-        root.maxBrightness = Number(text.trim()) 
-        curBright.running = true
-      }
+      onStreamFinished: root.device = `/sys/class/backlight/${text.trim()}`
+    }
+  }
+
+  FileView {
+    id: curBright
+    path: root.device + "/brightness"
+    watchChanges: true
+    onFileChanged: reload()
+    onLoaded: {
+      root.curBrightness = Math.round( parseInt(text()) / root.maxBrightness  * 100)
+    } 
+  }
+
+  FileView {
+    id: maxiBright
+    path: root.device + "/max_brightness"
+    onLoaded: {
+      root.maxBrightness = parseInt(text())
     }
   }
   
@@ -110,7 +116,6 @@ PanelWindow {
     Shape {
       id: inbetweenShape
       anchors.fill: parent 
-      visible: false
       
       preferredRendererType: Shape.CurveRenderer
 
@@ -218,7 +223,7 @@ PanelWindow {
         Slider {
           id: brightnessSlider
           Layout.alignment: Qt.AlignHCenter
-          from: 1
+          from: 0
           value: root.curBrightness
           to: 100
           orientation: Qt.Vertical
@@ -227,7 +232,6 @@ PanelWindow {
           implicitWidth: GlobalSize.leftSliderWidth
           implicitHeight: GlobalSize.leftSliderHeight
           onMoved: {
-            root.curBrightness = Math.round(value)
             root.changeBrightness(value)
           }
           background: Rectangle {
