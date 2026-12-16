@@ -11,21 +11,49 @@ import qs
 PanelWindow {
   id: root
   required property var modelData
+  property var curBrightness: 100
+  property var maxBrightness
   screen: modelData
   anchors {
     left: true
   }
   implicitWidth: 0
   implicitHeight: 0
+  color: "transparent"
 
   function open() {
     popUp.implicitWidth = GlobalSize.leftBarWidth
     popUp.implicitHeight = GlobalSize.leftBarHeight
   }
 
-  function close () {
+  function close() {
     popUp.implicitWidth = GlobalSize.leftBarScanWidth
     popUp.implicitHeight = GlobalSize.leftBarScanHeight
+  }
+
+  function changeBrightness(value) {
+    Quickshell.execDetached(["brightnessctl", "-c", "backlight", "set", `${value}%`])
+  }
+  
+  onCurBrightnessChanged: changeBrightness(brightnessSlider.value)
+
+  Process {
+    id: curBright
+    command: ["brightnessctl", "g"]
+    stdout: StdioCollector {
+      onStreamFinished: root.curBrightness = Math.round(Number(text.trim()) / root.maxBrightness * 100)
+    }
+  }
+  Process {
+    id: maxBright
+    command: ["brightnessctl", "m"]
+    running: true
+    stdout: StdioCollector {
+      onStreamFinished: {
+        root.maxBrightness = Number(text.trim()) 
+        curBright.running = true
+      }
+    }
   }
   
   PopupWindow {
@@ -53,7 +81,89 @@ PanelWindow {
     }
 
     Shape {
-      id: shape
+      id: brightnessShape
+      anchors.fill: parent 
+      
+      preferredRendererType: Shape.CurveRenderer
+
+      ShapePath {
+        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
+        strokeColor: "transparent"
+
+        startX: 0
+        startY: 0
+
+        PathCubic { 
+          x: popUp.width - GlobalSize.leftBarScanWidth; y: GlobalSize.leftBarConcaveRadius; 
+          control1X: 0; control1Y: GlobalSize.leftBarConcaveRadius/2
+          control2X: popUp.width - GlobalSize.leftBarScanWidth; control2Y: GlobalSize.leftBarConcaveRadius/2
+        } 
+        PathLine { x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 - GlobalSize.leftBarConcaveRadius }
+        PathCubic { 
+          x: 0; y: popUp.height/2; 
+          control1X: popUp.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
+          control2X: 0; control2Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
+        } 
+        PathLine { x: 0; y: 0 }
+      }
+    }
+    Shape {
+      id: inbetweenShape
+      anchors.fill: parent 
+      visible: false
+      
+      preferredRendererType: Shape.CurveRenderer
+
+      ShapePath {
+        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
+        strokeColor: "transparent"
+
+        startX: popUp.width - GlobalSize.leftBarScanWidth
+        startY: popUp.height/2 - GlobalSize.leftBarConcaveRadius
+
+        PathCubic { 
+          x: 0; y: popUp.height/2; 
+          control1X: popUp.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
+          control2X: 0; control2Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
+        } 
+        PathCubic { 
+          x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 + GlobalSize.leftBarConcaveRadius; 
+          control1X: 0; control1Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
+          control2X: popUp.width - GlobalSize.leftBarScanWidth; control2Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
+        } 
+        PathLine { x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 - GlobalSize.leftBarConcaveRadius }
+      }
+    }
+    Shape {
+      id: volumeShape
+      anchors.fill: parent 
+      
+      preferredRendererType: Shape.CurveRenderer
+
+      ShapePath {
+        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
+        strokeColor: "transparent"
+
+        startX: 0
+        startY: popUp.height/2
+
+        PathCubic { 
+          x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 + GlobalSize.leftBarConcaveRadius; 
+          control1X: 0; control1Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
+          control2X: popUp.width - GlobalSize.leftBarScanWidth; control2Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
+        } 
+        PathLine { x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height - GlobalSize.leftBarConcaveRadius }
+        PathCubic { 
+          x: 0; y: popUp.height; 
+          control1X: popUp.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
+          control2X: 0; control2Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
+        } 
+        PathLine { x: 0; y: 0 }
+      }
+    }
+
+    Shape {
+      id: hoverShape
       anchors.fill: parent 
       
       preferredRendererType: Shape.CurveRenderer
@@ -65,7 +175,7 @@ PanelWindow {
       }
 
       ShapePath {
-        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
+        fillColor: "transparent"
         strokeColor: "transparent"
 
         startX: 0
@@ -86,14 +196,66 @@ PanelWindow {
       }
 
       ColumnLayout {
-        id: buttonColumn
+        id: brightnessColumn
         anchors {
           fill: parent
           topMargin: GlobalSize.leftBarConcaveRadius
-          bottomMargin: GlobalSize.leftBarConcaveRadius
+          bottomMargin: GlobalSize.leftBarConcaveRadius + popUp.height/2
           leftMargin: GlobalSize.leftBarScanWidth
+          rightMargin: GlobalSize.leftBarScanWidth
         }
+        clip: true
         spacing: GlobalSize.leftBarButtonSpacing
+
+        Text {
+          Layout.fillHeight: true
+          Layout.alignment: Qt.AlignHCenter
+          text: ""
+          font.pixelSize: GlobalSize.leftBarFontSize
+          color: Colors.primary
+        }
+
+        Slider {
+          id: brightnessSlider
+          Layout.alignment: Qt.AlignHCenter
+          from: 1
+          value: root.curBrightness
+          to: 100
+          orientation: Qt.Vertical
+          snapMode: Slider.SnapAlways
+          stepSize: 5
+          implicitWidth: GlobalSize.leftSliderWidth
+          implicitHeight: GlobalSize.leftSliderHeight
+          onMoved: {
+            root.curBrightness = Math.round(value)
+            root.changeBrightness(value)
+          }
+          background: Rectangle {
+            x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
+            y: brightnessSlider.topPadding
+            implicitWidth: GlobalSize.leftSliderWidth
+            implicitHeight: brightnessSlider.availableHeight
+            radius: width / 2
+            color: Colors.on_primary
+
+            Rectangle {
+              y: brightnessSlider.visualPosition * parent.height
+              implicitWidth: parent.width
+              implicitHeight: brightnessSlider.position * parent.height
+              radius: width / 2
+              color: Colors.primary
+            }
+          }
+          handle: Rectangle {
+            implicitWidth: GlobalSize.leftSliderHandleSize
+            implicitHeight: GlobalSize.leftSliderHandleSize
+            radius: GlobalSize.leftSliderHandleRadius
+            color: Colors.primary
+
+            x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
+            y: brightnessSlider.topPadding + brightnessSlider.visualPosition * (brightnessSlider.availableHeight - height)
+          }
+        }
       }
     }
   }

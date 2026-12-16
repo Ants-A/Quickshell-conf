@@ -85,7 +85,6 @@ PanelWindow {
         } 
         PathLine { x: popUp.width; y: 0 }
       }
-
       ColumnLayout {
         id: buttonColumn
         anchors {

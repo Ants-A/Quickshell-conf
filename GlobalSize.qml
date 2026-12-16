@@ -68,7 +68,7 @@ QtObject {
   readonly property real lockPadding: 36 * scale 
 
   // Right bar
-  readonly property real rightBarScanWidth: 18 * scale
+  readonly property real rightBarScanWidth: 2 * scale
   readonly property real rightBarScanHeight: 800 * scale
   readonly property real rightBarWidth: 160 * scale
   readonly property real rightBarHeight: 800 * scale
@@ -81,15 +81,14 @@ QtObject {
   readonly property real rightBarIconSize: 80 * scale
   
   // Left bar
-  readonly property real leftBarScanWidth: 18 * scale
-  readonly property real leftBarScanHeight: 800 * scale
-  readonly property real leftBarWidth: 160 * scale
-  readonly property real leftBarHeight: 800 * scale
-  readonly property real leftBarConcaveRadius: 100 * scale
-  readonly property real leftBarButtonXMargins: 20 * scale 
-  readonly property real leftBarButtonBorderWidth: 3 * scale
-  readonly property real leftBarButtonRadius: 10 * scale
-  readonly property real leftBarFontSize: 42 * scale
-  readonly property real leftBarButtonSpacing: 24 * scale
-  readonly property real leftBarIconSize: 80 * scale
+  readonly property real leftBarScanWidth: 2 * scale
+  readonly property real leftBarScanHeight: 600 * scale
+  readonly property real leftBarWidth: 60 * scale
+  readonly property real leftBarHeight: 600 * scale
+  readonly property real leftBarConcaveRadius: 50 * scale
+  readonly property real leftBarFontSize: 24 * scale
+  readonly property real leftSliderHandleRadius: 4 * scale
+  readonly property real leftSliderHandleSize: 12 * scale
+  readonly property real leftSliderWidth: 10 * scale
+  readonly property real leftSliderHeight: 150 * scale
 }
