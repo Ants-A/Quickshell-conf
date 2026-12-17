@@ -15,6 +15,7 @@ PanelWindow {
   property var device: ""
   property var curBrightness: 100
   property var maxBrightness
+  property bool hovering: false
 
   property PwNodeAudio audio: Pipewire.defaultAudioSink.audio
 
@@ -29,11 +30,43 @@ PanelWindow {
   function open() {
     popUp.implicitWidth = GlobalSize.leftBarWidth
     popUp.implicitHeight = GlobalSize.leftBarHeight
+    brightnessShape.visible = false
+    volumeShape.visible = false
+    brightnessSlider.visible = true
+    volumeSlider.visible = true
+    brightnessText.visible = true
+    volumeText.visible = true
+    hovering = true
+  }
+
+  function brightOpen() {
+    popUp.implicitWidth = GlobalSize.leftBarWidth
+    popUp.implicitHeight = GlobalSize.leftBarHeight
+    brightnessShape.visible = true
+    volumeShape.visible = false
+    brightnessSlider.visible = true
+    volumeSlider.visible = false
+    brightnessText.visible = true
+    volumeText.visible = false
+    closeTimer.restart()
+  }
+
+  function volumeOpen() {
+    popUp.implicitWidth = GlobalSize.leftBarWidth
+    popUp.implicitHeight = GlobalSize.leftBarHeight
+    brightnessShape.visible = false
+    volumeShape.visible = true
+    brightnessSlider.visible = false
+    volumeSlider.visible = true
+    brightnessText.visible = false
+    volumeText.visible = true
+    closeTimer.restart()
   }
 
   function close() {
     popUp.implicitWidth = GlobalSize.leftBarScanWidth
     popUp.implicitHeight = GlobalSize.leftBarScanHeight
+    hovering = false
   }
 
   function changeBrightness(value) {
@@ -53,7 +86,12 @@ PanelWindow {
     id: curBright
     path: root.device + "/brightness"
     watchChanges: true
-    onFileChanged: reload()
+    onFileChanged: {
+      reload()
+      if (!root.hovering) {
+        brightOpen()
+      }
+    }
     onLoaded: {
       root.curBrightness = Math.round( parseInt(text()) / root.maxBrightness  * 100)
     } 
@@ -64,6 +102,16 @@ PanelWindow {
     path: root.device + "/max_brightness"
     onLoaded: {
       root.maxBrightness = parseInt(text())
+    }
+  }
+
+  PwObjectTracker {
+    objects: [audio]
+  }
+  Connections {
+    target: audio
+    function onVolumeChanged() {
+      volumeOpen()
     }
   }
   
@@ -119,32 +167,6 @@ PanelWindow {
       }
     }
     Shape {
-      id: inbetweenShape
-      anchors.fill: parent 
-      
-      preferredRendererType: Shape.CurveRenderer
-
-      ShapePath {
-        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
-        strokeColor: "transparent"
-
-        startX: popUp.width - GlobalSize.leftBarScanWidth
-        startY: popUp.height/2 - GlobalSize.leftBarConcaveRadius
-
-        PathCubic { 
-          x: 0; y: popUp.height/2; 
-          control1X: popUp.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
-          control2X: 0; control2Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
-        } 
-        PathCubic { 
-          x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 + GlobalSize.leftBarConcaveRadius; 
-          control1X: 0; control1Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
-          control2X: popUp.width - GlobalSize.leftBarScanWidth; control2Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
-        } 
-        PathLine { x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 - GlobalSize.leftBarConcaveRadius }
-      }
-    }
-    Shape {
       id: volumeShape
       anchors.fill: parent 
       
@@ -185,7 +207,7 @@ PanelWindow {
       }
 
       ShapePath {
-        fillColor: "transparent"
+        fillColor: root.hovering ? Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity) : "transparent"
         strokeColor: "transparent"
 
         startX: 0
@@ -218,6 +240,7 @@ PanelWindow {
         spacing: GlobalSize.leftBarButtonSpacing
 
         Text {
+          id: brightnessText
           Layout.fillHeight: true
           Layout.alignment: Qt.AlignHCenter
           text: ""
@@ -279,6 +302,7 @@ PanelWindow {
         spacing: GlobalSize.leftBarButtonSpacing
 
         Text {
+          id: volumeText
           Layout.fillHeight: true
           Layout.alignment: Qt.AlignHCenter
           text: root.audio.muted ? "󰖁" : "󰕾"
@@ -327,6 +351,15 @@ PanelWindow {
           }
         }
       }
+    }
+  }
+  Timer {
+    id: closeTimer
+    interval: 3000
+    repeat: false
+    onTriggered: {
+      closeTimer.running = false
+      close()
     }
   }
 }
