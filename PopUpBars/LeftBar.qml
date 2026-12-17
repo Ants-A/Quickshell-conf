@@ -111,7 +111,9 @@ PanelWindow {
   Connections {
     target: audio
     function onVolumeChanged() {
-      volumeOpen()
+      if (!root.hovering){
+        volumeOpen()
+      } 
     }
   }
   
