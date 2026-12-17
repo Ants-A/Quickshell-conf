@@ -4,15 +4,20 @@ import QtQuick.Layouts
 import QtQuick.Shapes 1.12
 import Quickshell.Io
 import Quickshell.Wayland
+import Quickshell.Services.Pipewire
 import QtQuick.Controls
 import qs
 
 PanelWindow {
   id: root
   required property var modelData
+
   property var device: ""
   property var curBrightness: 100
   property var maxBrightness
+
+  property PwNodeAudio audio: Pipewire.defaultAudioSink.audio
+
   screen: modelData
   anchors {
     left: true
@@ -258,6 +263,67 @@ PanelWindow {
 
             x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
             y: brightnessSlider.topPadding + brightnessSlider.visualPosition * (brightnessSlider.availableHeight - height)
+          }
+        }
+      }
+      ColumnLayout {
+        id: volumeColumn
+        anchors {
+          fill: parent
+          topMargin: GlobalSize.leftBarConcaveRadius + popUp.height/2
+          bottomMargin: GlobalSize.leftBarConcaveRadius
+          leftMargin: GlobalSize.leftBarScanWidth
+          rightMargin: GlobalSize.leftBarScanWidth
+        }
+        clip: true
+        spacing: GlobalSize.leftBarButtonSpacing
+
+        Text {
+          Layout.fillHeight: true
+          Layout.alignment: Qt.AlignHCenter
+          text: "󰕾"
+          font.pixelSize: GlobalSize.leftBarFontSize
+          color: Colors.primary
+        }
+
+        Slider {
+          id: volumeSlider
+          Layout.alignment: Qt.AlignHCenter
+          from: 0
+          value: root.audio.volume * 100
+          to: 100
+          orientation: Qt.Vertical
+          snapMode: Slider.SnapAlways
+          stepSize: 5
+          implicitWidth: GlobalSize.leftSliderWidth
+          implicitHeight: GlobalSize.leftSliderHeight
+          onMoved: {
+            root.audio.volume = value / 100
+          }
+          background: Rectangle {
+            x: volumeSlider.leftPadding + (volumeSlider.availableWidth - width) / 2
+            y: volumeSlider.topPadding
+            implicitWidth: GlobalSize.leftSliderWidth
+            implicitHeight: volumeSlider.availableHeight
+            radius: width / 2
+            color: Colors.on_primary
+
+            Rectangle {
+              y: volumeSlider.visualPosition * parent.height
+              implicitWidth: parent.width
+              implicitHeight: volumeSlider.position * parent.height
+              radius: width / 2
+              color: Colors.primary
+            }
+          }
+          handle: Rectangle {
+            implicitWidth: GlobalSize.leftSliderHandleSize
+            implicitHeight: GlobalSize.leftSliderHandleSize
+            radius: GlobalSize.leftSliderHandleRadius
+            color: Colors.primary
+
+            x: volumeSlider.leftPadding + (volumeSlider.availableWidth - width) / 2
+            y: volumeSlider.topPadding + volumeSlider.visualPosition * (volumeSlider.availableHeight - height)
           }
         }
       }
