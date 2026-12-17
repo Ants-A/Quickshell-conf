@@ -281,7 +281,7 @@ PanelWindow {
         Text {
           Layout.fillHeight: true
           Layout.alignment: Qt.AlignHCenter
-          text: "󰕾"
+          text: root.audio.muted ? "󰖁" : "󰕾"
           font.pixelSize: GlobalSize.leftBarFontSize
           color: Colors.primary
         }
@@ -313,7 +313,7 @@ PanelWindow {
               implicitWidth: parent.width
               implicitHeight: volumeSlider.position * parent.height
               radius: width / 2
-              color: Colors.primary
+              color: root.audio.muted ? Colors.background : Colors.primary
             }
           }
           handle: Rectangle {
