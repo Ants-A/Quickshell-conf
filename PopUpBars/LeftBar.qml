@@ -37,6 +37,7 @@ PanelWindow {
     brightnessText.visible = true
     volumeText.visible = true
     hovering = true
+    closeTimer.stop()
   }
 
   function brightOpen() {
