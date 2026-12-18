@@ -5,7 +5,7 @@ import Quickshell.Io
 
 Item {
   id: root
-  property int barCount: 256
+  property int barCount: GlobalSize.visBarCount
 
   property var barLevels: {
     let initialLevels = [];
@@ -18,6 +18,7 @@ Item {
     "[general]",
     `bars = ${root.barCount}`,
     "framerate = 60",
+    "sensitivity = 150",
     "[output]",
     "method = raw",
     "raw_target = /dev/stdout",
