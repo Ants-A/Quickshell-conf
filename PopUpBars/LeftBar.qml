@@ -67,7 +67,6 @@ PanelWindow {
   function close() {
     popUp.implicitWidth = GlobalSize.leftBarScanWidth
     popUp.implicitHeight = GlobalSize.leftBarScanHeight
-    hovering = false
   }
 
   function changeBrightness(value) {
@@ -134,6 +133,9 @@ PanelWindow {
         spring: 30
         damping: 1
         epsilon: 0.5
+        onFinished: {
+          root.hovering = false
+        }
       }
     }
     Behavior on implicitHeight {
