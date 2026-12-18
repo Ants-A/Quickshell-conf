@@ -39,10 +39,10 @@ QtObject {
   readonly property real sysPillRadius: 10 * scale
   
   //Audio visualizer
-  readonly property real visBarOvershoot: 36 * scale
+  readonly property real visBarOvershoot: 2 * scale
   readonly property real visMinHeight: 2 * scale
   readonly property real visRadius: 2 * scale
-  readonly property real visSpacing: 5 * scale
+  readonly property real visSpacing: 2 * scale
   readonly property real visOpacity: 0.5 * scale
 
   //Notifications

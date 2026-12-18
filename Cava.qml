@@ -5,7 +5,7 @@ import Quickshell.Io
 
 Item {
   id: root
-  property int barCount: 64
+  property int barCount: 128
 
   property var barLevels: {
     let initialLevels = [];
