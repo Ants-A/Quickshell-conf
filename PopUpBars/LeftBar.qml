@@ -36,7 +36,7 @@ PanelWindow {
     volumeSlider.visible = true
     brightnessText.visible = true
     volumeText.visible = true
-    hovering = true
+    root.hovering = true
     closeTimer.stop()
   }
 
@@ -67,6 +67,7 @@ PanelWindow {
   function close() {
     popUp.implicitWidth = GlobalSize.leftBarScanWidth
     popUp.implicitHeight = GlobalSize.leftBarScanHeight
+    closeAnim.restart()
   }
 
   function changeBrightness(value) {
@@ -133,9 +134,6 @@ PanelWindow {
         spring: 30
         damping: 1
         epsilon: 0.5
-        onFinished: {
-          root.hovering = false
-        }
       }
     }
     Behavior on implicitHeight {
@@ -365,6 +363,14 @@ PanelWindow {
     onTriggered: {
       closeTimer.running = false
       close()
+    }
+  }
+  Timer {
+    id: closeAnim //Can't get it to work any other way    
+    interval: 200
+    repeat: false
+    onTriggered: {
+      root.hovering = false
     }
   }
 }
