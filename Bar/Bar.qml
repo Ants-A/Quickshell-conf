@@ -142,4 +142,15 @@ Rectangle {
       id: sysPerf
     }
   }
+
+  Visualizer {
+    anchors {
+      left: left.right
+      right: right.left
+      bottom: parent.bottom
+      top: parent.top
+      leftMargin: -GlobalSize.visBarOvershoot 
+      rightMargin: -GlobalSize.visBarOvershoot 
+    }
+  }
 }

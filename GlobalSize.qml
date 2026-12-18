@@ -37,6 +37,13 @@ QtObject {
   //Sys stats
   readonly property real sysXMargin: 8 * scale
   readonly property real sysPillRadius: 10 * scale
+  
+  //Audio visualizer
+  readonly property real visBarOvershoot: 36 * scale
+  readonly property real visMinHeight: 2 * scale
+  readonly property real visRadius: 2 * scale
+  readonly property real visSpacing: 5 * scale
+  readonly property real visOpacity: 0.4 * scale
 
   //Notifications
   readonly property real notWidth: 350 * scale
