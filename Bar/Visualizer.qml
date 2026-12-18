@@ -4,6 +4,9 @@ import qs
 
 Rectangle {
   id: root
+
+  property real visOpacity: GlobalSize.visOpacity
+
   color: "transparent"
 
   Row {
@@ -22,7 +25,7 @@ Rectangle {
           implicitWidth: parent.width
           implicitHeight: Math.max(GlobalSize.visMinHeight, parent.height * modelData)
           radius: GlobalSize.visRadius
-          color: Qt.alpha(Colors.primary, GlobalSize.visOpacity) 
+          color: Qt.alpha(Colors.primary, root.visOpacity) 
           
           Behavior on height {
             NumberAnimation {

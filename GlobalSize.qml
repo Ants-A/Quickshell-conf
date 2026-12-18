@@ -43,7 +43,7 @@ QtObject {
   readonly property real visMinHeight: 2 * scale
   readonly property real visRadius: 2 * scale
   readonly property real visSpacing: 5 * scale
-  readonly property real visOpacity: 0.4 * scale
+  readonly property real visOpacity: 0.5 * scale
 
   //Notifications
   readonly property real notWidth: 350 * scale
