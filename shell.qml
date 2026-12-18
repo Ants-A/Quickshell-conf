@@ -25,6 +25,7 @@ ShellRoot {
     model: Quickshell.screens
     
     PanelWindow {
+      id: panel
       anchors {
         bottom: true
         left: true
@@ -39,6 +40,7 @@ ShellRoot {
       
       Bar {
         id: bar
+        rootWindow: panel
       }
     }
   }

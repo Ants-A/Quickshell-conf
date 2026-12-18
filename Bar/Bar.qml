@@ -9,8 +9,10 @@ import qs
 Rectangle {
   id: root
 
+  property PanelWindow rootWindow
+
   anchors.fill: parent
-  color: "transparent"
+  color: Qt.alpha(Colors.background_dark, GlobalSize.barFillOpacity)
 
   SystemClock { 
     id: clock
@@ -141,6 +143,12 @@ Rectangle {
     SysPerf {
       id: sysPerf
     }
+  }
+
+  MediaControls {
+    anchor.window: root.rootWindow
+    anchor.rect.x: GlobalSize.screenWidth
+    anchor.rect.y: -root.rootWindow.height
   }
 
   Visualizer {
