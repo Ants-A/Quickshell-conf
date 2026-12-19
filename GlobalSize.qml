@@ -19,6 +19,7 @@ QtObject {
   readonly property real lockFontSize: 24 * scale
   readonly property real mediaSkipFontSize: 64 * scale
   readonly property real mediaPauseFontSize: 56 * scale
+  readonly property real mediaTitleFontSize: 18 * scale
 
   // Bar variables
   readonly property real barHeight: 28 * scale
@@ -54,11 +55,14 @@ QtObject {
   readonly property real mediaWidth: 500 * scale
   readonly property real mediaHeight: 225 * scale
   readonly property real mediaScanHeight: 2 * scale
-  readonly property real mediaConcaveRadius: 80 * scale
+  readonly property real mediaConcaveRadius: 100 * scale
   readonly property real mediaContentXMargin: 12 * scale
-  readonly property real mediaContentTopMargin: 12 * scale
+  readonly property real mediaContentTopMargin: 24 * scale
   readonly property real mediaIconSize: 96 * scale
   readonly property real mediaIconBorderWidth: 2 * scale
+  readonly property real mediaSpacing: 8 * scale
+  readonly property real mediaSliderHeight: 8 * scale 
+  readonly property real mediaSliderWidth:  mediaWidth - (mediaConcaveRadius + mediaContentXMargin)*2
 
   //Notifications
   readonly property real notWidth: 350 * scale

@@ -12,10 +12,9 @@ PopupWindow {
   id: root
 
   property MprisPlayer curPlayer: Mpris.players.values[0]
-
-  Component.onCompleted: {
-    console.log("Player:", root.curPlayer?.identity)
-    console.log("Artwork:", root.curPlayer?.trackArtUrl)
+  FrameAnimation {
+    running: curPlayer.playbackState == MprisPlaybackState.Playing
+    onTriggered: curPlayer.positionChanged()
   }
 
   implicitHeight: GlobalSize.mediaScanHeight  
@@ -79,6 +78,7 @@ PopupWindow {
         rightMargin: GlobalSize.mediaConcaveRadius + GlobalSize.mediaContentXMargin
         topMargin: GlobalSize.mediaScanHeight + GlobalSize.mediaContentTopMargin
       }
+      spacing: GlobalSize.mediaSpacing
 
       RowLayout { //Icon and previous/next buttons
         Layout.fillWidth: true
@@ -151,7 +151,58 @@ PopupWindow {
             root.curPlayer.next()
           }
         }
+      }
 
+      Text { // The title of the media
+        Layout.fillWidth: true
+        text: root.curPlayer.trackTitle
+        horizontalAlignment: Text.AlignHCenter
+        font.pixelSize: GlobalSize.mediaTitleFontSize
+        color: Colors.primary
+        wrapMode: Text.Wrap
+        maximumLineCount: 2
+      }
+
+      Slider {
+        id: progressBar
+        Layout.alignment: Qt.AlignHCenter
+        orientation: Qt.Horizontal
+        from: 0
+        value: root.curPlayer.position
+        to: root.curPlayer.length
+        implicitWidth: GlobalSize.mediaSliderWidth
+        implicitHeight: GlobalSize.mediaSliderHeight
+        onMoved: {
+          root.curPlayer.position = value
+        }
+        background: Rectangle {
+          x: progressBar.leftPadding + (progressBar.availableWidth - width) / 2
+          y: progressBar.topPadding
+          implicitWidth: progressBar.availableWidth
+          implicitHeight: progressBar.height
+          radius: width / 2
+          color: Colors.on_primary
+
+          Rectangle {
+            implicitWidth: progressBar.visualPosition * parent.width
+            implicitHeight: parent.height
+            radius: width / 2
+            color: Colors.primary
+          }
+        }
+        handle: Rectangle {
+          implicitWidth: GlobalSize.leftSliderHandleSize
+          implicitHeight: GlobalSize.leftSliderHandleSize
+          radius: GlobalSize.leftSliderHandleRadius
+          color: Colors.primary
+
+          x: progressBar.leftPadding + progressBar.visualPosition * (progressBar.availableWidth - width)
+          y: progressBar.topPadding + (progressBar.availableHeight - height) / 2
+        }
+      }
+
+      Item { // just to raise shit up
+        Layout.fillHeight: true
       }
     } 
 
