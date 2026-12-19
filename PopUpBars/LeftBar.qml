@@ -249,6 +249,7 @@ PanelWindow {
           text: ""
           font.pixelSize: GlobalSize.leftBarFontSize
           color: Colors.primary
+          visible: false
         }
 
         Slider {
@@ -262,6 +263,7 @@ PanelWindow {
           stepSize: 5
           implicitWidth: GlobalSize.leftSliderWidth
           implicitHeight: GlobalSize.leftSliderHeight
+          visible: false
           onMoved: {
             root.changeBrightness(value)
           }
@@ -311,6 +313,7 @@ PanelWindow {
           text: root.audio.muted ? "󰖁" : "󰕾"
           font.pixelSize: GlobalSize.leftBarFontSize
           color: Colors.primary
+          visible: false
         }
 
         Slider {
@@ -324,6 +327,7 @@ PanelWindow {
           stepSize: 5
           implicitWidth: GlobalSize.leftSliderWidth
           implicitHeight: GlobalSize.leftSliderHeight
+          visible: false
           onMoved: {
             root.audio.volume = value / 100
           }
