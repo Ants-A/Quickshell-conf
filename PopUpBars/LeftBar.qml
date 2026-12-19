@@ -149,7 +149,7 @@ PanelWindow {
       preferredRendererType: Shape.CurveRenderer
 
       ShapePath {
-        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
+        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
         strokeColor: "transparent"
 
         startX: 0
@@ -176,7 +176,7 @@ PanelWindow {
       preferredRendererType: Shape.CurveRenderer
 
       ShapePath {
-        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
+        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
         strokeColor: "transparent"
 
         startX: 0
@@ -210,7 +210,7 @@ PanelWindow {
       }
 
       ShapePath {
-        fillColor: root.hovering ? Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity) : "transparent"
+        fillColor: root.hovering ? Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity) : "transparent"
         strokeColor: "transparent"
 
         startX: 0

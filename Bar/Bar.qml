@@ -148,18 +148,22 @@ Rectangle {
 
   MediaControls {
     anchor.window: root.rootWindow
-    anchor.rect.x: GlobalSize.screenWidth
-    anchor.rect.y: -root.rootWindow.height
+    anchor.rect.x: (root.rootWindow.width - GlobalSize.mediaWidth) / 2
+    anchor.rect.y: root.rootWindow.height
   }
 
-  Visualizer {
-    anchors {
-      left: left.right
-      right: right.left
-      bottom: parent.bottom
-      top: parent.top
-      leftMargin: -GlobalSize.visBarOvershoot 
-      rightMargin: -GlobalSize.visBarOvershoot 
+  PopupWindow {
+    anchor.window: root.rootWindow
+    anchor.rect.x: left.width
+    anchor.rect.y: root.rootWindow.height
+    implicitWidth: right.x - left.width
+    implicitHeight: root.height 
+    visible: true
+    color: "transparent"
+    mask: Region {}
+
+    Visualizer {
+      anchors.fill: parent  
     }
   }
 }

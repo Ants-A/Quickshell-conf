@@ -25,6 +25,7 @@ QtObject {
   readonly property real barLeftWidth: 450 * scale
   readonly property real barBackOpacity: 0.5 
   readonly property real barFillOpacity: 0.5
+  readonly property real popupBackOpacity: barBackOpacity * (1 + barFillOpacity)
   readonly property real barContentMarginScreen: 12 * scale
   readonly property real barEdgeRadius: 12 * scale
   readonly property real barConcaveRadius: 80 * scale
@@ -48,8 +49,10 @@ QtObject {
   readonly property real visOpacity: 1
 
   //Media controls 
-  readonly property real mediaWidth: 600 * scale
-  readonly property real mediaHeight: 400 * scale
+  readonly property real mediaWidth: 500 * scale
+  readonly property real mediaHeight: 225 * scale
+  readonly property real mediaScanHeight: 2 * scale
+  readonly property real mediaConcaveRadius: 80 * scale
 
   //Notifications
   readonly property real notWidth: 350 * scale
