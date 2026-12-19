@@ -17,7 +17,8 @@ QtObject {
   readonly property real batteryFontSize: 20 * scale
   readonly property real sysFontSize: 18 * scale
   readonly property real lockFontSize: 24 * scale
-  readonly property real mediaSkipFontSize: 48 * scale
+  readonly property real mediaSkipFontSize: 64 * scale
+  readonly property real mediaPauseFontSize: 56 * scale
 
   // Bar variables
   readonly property real barHeight: 28 * scale

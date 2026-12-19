@@ -117,7 +117,25 @@ PopupWindow {
             Image {
               anchors.fill: parent
               source: root.curPlayer.trackArtUrl
-              fillMode: Image.PreserveAspectFit
+              fillMode: Image.PreserveAspectCrop
+
+              TapHandler {
+                onTapped: root.curPlayer.togglePlaying()
+              }
+
+              HoverHandler {
+                id: iconHover
+              }
+
+              Text {
+                anchors.fill: parent
+                text: root.curPlayer.isPlaying ? "" : ""
+                color: Colors.primary
+                font.pixelSize: GlobalSize.mediaPauseFontSize
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                visible: iconHover.hovered
+              }
             }
           }
         }
