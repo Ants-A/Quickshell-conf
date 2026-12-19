@@ -111,6 +111,8 @@ PopupWindow {
             implicitWidth: GlobalSize.mediaIconSize
             radius: width/2
             color: "transparent"
+            border.width: GlobalSize.mediaIconBorderWidth
+            border.color: Colors.primary
 
             Image {
               anchors.fill: parent

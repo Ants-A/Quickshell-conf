@@ -57,6 +57,7 @@ QtObject {
   readonly property real mediaContentXMargin: 12 * scale
   readonly property real mediaContentTopMargin: 12 * scale
   readonly property real mediaIconSize: 96 * scale
+  readonly property real mediaIconBorderWidth: 2 * scale
 
   //Notifications
   readonly property real notWidth: 350 * scale
