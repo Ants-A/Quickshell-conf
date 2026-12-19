@@ -1,12 +1,23 @@
 import Quickshell
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Shapes 1.12
 import Quickshell.Services.Pipewire
+import Quickshell.Services.Mpris
+import Quickshell.Widgets
 import qs
 
 PopupWindow {
   id: root
+
+  property MprisPlayer curPlayer: Mpris.players.values[0]
+
+  Component.onCompleted: {
+    console.log("Player:", root.curPlayer?.identity)
+    console.log("Artwork:", root.curPlayer?.trackArtUrl)
+  }
+
   implicitHeight: GlobalSize.mediaScanHeight  
   implicitWidth: GlobalSize.mediaWidth
   color: "transparent"
@@ -60,5 +71,69 @@ PopupWindow {
       } 
       PathLine { x: 0; y: root.height }
     }
+
+    ColumnLayout {
+      anchors{
+        fill: parent
+        leftMargin: GlobalSize.mediaConcaveRadius + GlobalSize.mediaContentXMargin
+        rightMargin: GlobalSize.mediaConcaveRadius + GlobalSize.mediaContentXMargin
+        topMargin: GlobalSize.mediaScanHeight + GlobalSize.mediaContentTopMargin
+      }
+
+      RowLayout { //Icon and previous/next buttons
+        Layout.fillWidth: true
+        Layout.preferredHeight: GlobalSize.mediaIconSize
+
+        Button {
+          text: "󰒮"
+          palette.buttonText: Colors.primary
+          font.pixelSize: GlobalSize.mediaSkipFontSize 
+          background: Rectangle {
+            color: "transparent"
+          }
+          onPressed: {
+            root.curPlayer.previous()
+          }
+        }
+        
+        Rectangle {
+          Layout.fillWidth: true
+          Layout.preferredHeight: GlobalSize.mediaIconSize
+          color: "transparent"
+
+          ClippingRectangle {
+            anchors {
+              top: parent.top
+              bottom: parent.bottom
+              horizontalCenter: parent.horizontalCenter
+            }
+            implicitHeight: GlobalSize.mediaIconSize
+            implicitWidth: GlobalSize.mediaIconSize
+            radius: width/2
+            color: "transparent"
+
+            Image {
+              anchors.fill: parent
+              source: root.curPlayer.trackArtUrl
+              fillMode: Image.PreserveAspectFit
+            }
+          }
+        }
+
+        Button {
+          text: "󰒭"
+          palette.buttonText: Colors.primary
+          font.pixelSize: GlobalSize.mediaSkipFontSize 
+          background: Rectangle {
+            color: "transparent"
+          }
+          onPressed: {
+            root.curPlayer.next()
+          }
+        }
+
+      }
+    } 
+
   }
 }
