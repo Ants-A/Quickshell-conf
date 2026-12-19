@@ -41,7 +41,8 @@ Rectangle {
 
       ShapePath {
         fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
-        strokeColor: "transparent"
+        strokeColor: Qt.alpha(Colors.primary, GlobalSize.barBackOpacity)
+
 
         startX: rightShape.width
         startY: 0
@@ -124,9 +125,9 @@ Rectangle {
 
       ShapePath {
         fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
-        strokeColor: "transparent"
+        strokeColor: Qt.alpha(Colors.primary, GlobalSize.barBackOpacity)
 
-        startX: 0
+        startX: -1
         startY: 0
         
         PathLine { x: leftShape.width - GlobalSize.barConcaveRadius * GlobalSize.scale; y: 0 }
@@ -135,8 +136,8 @@ Rectangle {
           control1X: leftShape.width - GlobalSize.barConcaveRadius/2 * GlobalSize.scale; control1Y: 0
           control2X: leftShape.width - GlobalSize.barConcaveRadius/2 * GlobalSize.scale; control2Y: leftShape.height
         } 
-        PathLine { x: 0; y: rightShape.height }
-        PathLine { x: 0; y: 0 }
+        PathLine { x: -1; y: rightShape.height }
+        PathLine { x: -1; y: 0 }
       }
     }
 
