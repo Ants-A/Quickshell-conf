@@ -158,9 +158,10 @@ PopupWindow {
         text: root.curPlayer.trackTitle
         horizontalAlignment: Text.AlignHCenter
         font.pixelSize: GlobalSize.mediaTitleFontSize
+        font.bold: true
         color: Colors.primary
         wrapMode: Text.Wrap
-        maximumLineCount: 2
+        maximumLineCount: GlobalSize.mediaTitleLineCount
       }
 
       Slider {

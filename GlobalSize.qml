@@ -63,6 +63,7 @@ QtObject {
   readonly property real mediaSpacing: 8 * scale
   readonly property real mediaSliderHeight: 8 * scale 
   readonly property real mediaSliderWidth:  mediaWidth - (mediaConcaveRadius + mediaContentXMargin)*2
+  readonly property real mediaTitleLineCount: 2
 
   //Notifications
   readonly property real notWidth: 350 * scale
