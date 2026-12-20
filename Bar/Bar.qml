@@ -156,8 +156,8 @@ Rectangle {
     anchor.window: root.rootWindow
     anchor.rect.x: left.width
     anchor.rect.y: root.rootWindow.height
-    implicitWidth: right.x - left.width
-    implicitHeight: root.height 
+    implicitWidth: Math.max(1, right.x - left.width) 
+    implicitHeight: Math.max(1, root.height) 
     visible: true
     color: "transparent"
     mask: Region {}
