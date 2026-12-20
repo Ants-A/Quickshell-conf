@@ -84,8 +84,78 @@ PopupWindow {
         Layout.fillWidth: true
         Layout.preferredHeight: GlobalSize.mediaIconSize
 
+        ClippingRectangle { //track Art icon
+          Layout.preferredWidth: GlobalSize.mediaIconSize
+          Layout.preferredHeight: GlobalSize.mediaIconSize
+          radius: width/2
+          color: "transparent"
+          border.width: GlobalSize.mediaIconBorderWidth
+          border.color: Colors.primary
+
+          Image {
+            anchors.fill: parent
+            source: root.curPlayer.trackArtUrl
+            fillMode: Image.PreserveAspectCrop
+
+            HoverHandler {
+              id: iconHover
+            }
+          }
+        }
+
+        ColumnLayout { //author, title and album
+          Layout.fillWidth: true
+          Layout.fillHeight: true
+
+          Text { // The title of the media
+            Layout.fillWidth: true
+            text: root.curPlayer.trackTitle
+            horizontalAlignment: Text.AlignLeft
+            font.pixelSize: GlobalSize.mediaTitleFontSize
+            font.bold: true
+            color: Colors.primary
+            wrapMode: Text.Wrap
+            maximumLineCount: GlobalSize.mediaBodyLineCount
+          }
+
+          Rectangle {
+            Layout.fillWidth: true
+            color: Colors.on_primary
+            implicitHeight: GlobalSize.mediaSeparatorHeight
+            radius: GlobalSize.mediaSeparatorHeight
+          }
+
+          Text { // The author of the media
+            Layout.fillWidth: true
+            text: root.curPlayer.trackArtist
+            horizontalAlignment: Text.AlignLeft
+            font.pixelSize: GlobalSize.mediaBodyFontSize
+            color: Colors.primary
+            wrapMode: Text.Wrap
+            maximumLineCount: GlobalSize.mediaBodyLineCount
+          }
+
+          Text { // The album of the media
+            Layout.fillWidth: true
+            text: root.curPlayer.trackAlbum
+            horizontalAlignment: Text.AlignLeft
+            font.pixelSize: GlobalSize.mediaBodyFontSize
+            color: Colors.primary
+            wrapMode: Text.Wrap
+            maximumLineCount: GlobalSize.mediaBodyLineCount
+          }
+        }
+      }
+
+      RowLayout {
+        id: sliderRow
+        Layout.fillWidth: true
+        spacing: 2
+
         Button {
+          id: backButton
           text: "󰒮"
+          implicitWidth: GlobalSize.mediaSkipSize
           palette.buttonText: Colors.primary
           font.pixelSize: GlobalSize.mediaSkipFontSize 
           background: Rectangle {
@@ -95,53 +165,23 @@ PopupWindow {
             root.curPlayer.previous()
           }
         }
-        
-        Rectangle {
-          Layout.fillWidth: true
-          Layout.preferredHeight: GlobalSize.mediaIconSize
-          color: "transparent"
-
-          ClippingRectangle {
-            anchors {
-              top: parent.top
-              bottom: parent.bottom
-              horizontalCenter: parent.horizontalCenter
-            }
-            implicitHeight: GlobalSize.mediaIconSize
-            implicitWidth: GlobalSize.mediaIconSize
-            radius: width/2
+        Button {
+          id: pauseButton
+          text: root.curPlayer.isPlaying ? "" : ""
+          implicitWidth: GlobalSize.mediaSkipSize
+          palette.buttonText: Colors.primary
+          font.pixelSize: GlobalSize.mediaSkipFontSize 
+          background: Rectangle {
             color: "transparent"
-            border.width: GlobalSize.mediaIconBorderWidth
-            border.color: Colors.primary
-
-            Image {
-              anchors.fill: parent
-              source: root.curPlayer.trackArtUrl
-              fillMode: Image.PreserveAspectCrop
-
-              TapHandler {
-                onTapped: root.curPlayer.togglePlaying()
-              }
-
-              HoverHandler {
-                id: iconHover
-              }
-
-              Text {
-                anchors.fill: parent
-                text: root.curPlayer.isPlaying ? "" : ""
-                color: Colors.primary
-                font.pixelSize: GlobalSize.mediaPauseFontSize
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                visible: iconHover.hovered
-              }
-            }
+          }
+          onPressed: {
+            root.curPlayer.togglePlaying()
           }
         }
-
         Button {
+          id: nextButton
           text: "󰒭"
+          implicitWidth: GlobalSize.mediaSkipSize
           palette.buttonText: Colors.primary
           font.pixelSize: GlobalSize.mediaSkipFontSize 
           background: Rectangle {
@@ -151,55 +191,45 @@ PopupWindow {
             root.curPlayer.next()
           }
         }
-      }
 
-      Text { // The title of the media
-        Layout.fillWidth: true
-        text: root.curPlayer.trackTitle
-        horizontalAlignment: Text.AlignHCenter
-        font.pixelSize: GlobalSize.mediaTitleFontSize
-        font.bold: true
-        color: Colors.primary
-        wrapMode: Text.Wrap
-        maximumLineCount: GlobalSize.mediaTitleLineCount
-      }
 
-      Slider {
-        id: progressBar
-        Layout.alignment: Qt.AlignHCenter
-        orientation: Qt.Horizontal
-        from: 0
-        value: root.curPlayer.position
-        to: root.curPlayer.length
-        implicitWidth: GlobalSize.mediaSliderWidth
-        implicitHeight: GlobalSize.mediaSliderHeight
-        onMoved: {
-          root.curPlayer.position = value
-        }
-        background: Rectangle {
-          x: progressBar.leftPadding + (progressBar.availableWidth - width) / 2
-          y: progressBar.topPadding
-          implicitWidth: progressBar.availableWidth
-          implicitHeight: progressBar.height
-          radius: width / 2
-          color: Colors.on_primary
-
-          Rectangle {
-            implicitWidth: progressBar.visualPosition * parent.width
-            implicitHeight: parent.height
+        Slider {
+          id: progressBar
+          orientation: Qt.Horizontal
+          from: 0
+          value: root.curPlayer.position
+          to: root.curPlayer.length
+          implicitWidth: GlobalSize.mediaSliderWidth - nextButton.width - backButton.width - pauseButton.width - sliderRow.spacing*3
+          implicitHeight: GlobalSize.mediaSliderHeight
+          onMoved: {
+            root.curPlayer.position = value
+          }
+          background: Rectangle {
+            x: progressBar.leftPadding + (progressBar.availableWidth - width) / 2
+            y: progressBar.topPadding
+            implicitWidth: progressBar.availableWidth
+            implicitHeight: progressBar.height
             radius: width / 2
+            color: Colors.on_primary
+
+            Rectangle {
+              implicitWidth: progressBar.visualPosition * parent.width
+              implicitHeight: parent.height
+              radius: width / 2
+              color: Colors.primary
+            }
+          }
+          handle: Rectangle {
+            implicitWidth: GlobalSize.leftSliderHandleSize
+            implicitHeight: GlobalSize.leftSliderHandleSize
+            radius: GlobalSize.leftSliderHandleRadius
             color: Colors.primary
+
+            x: progressBar.leftPadding + progressBar.visualPosition * (progressBar.availableWidth - width)
+            y: progressBar.topPadding + (progressBar.availableHeight - height) / 2
           }
         }
-        handle: Rectangle {
-          implicitWidth: GlobalSize.leftSliderHandleSize
-          implicitHeight: GlobalSize.leftSliderHandleSize
-          radius: GlobalSize.leftSliderHandleRadius
-          color: Colors.primary
 
-          x: progressBar.leftPadding + progressBar.visualPosition * (progressBar.availableWidth - width)
-          y: progressBar.topPadding + (progressBar.availableHeight - height) / 2
-        }
       }
 
       Item { // just to raise shit up
