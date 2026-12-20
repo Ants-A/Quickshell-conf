@@ -114,11 +114,11 @@ PopupWindow {
             font.pixelSize: GlobalSize.mediaTitleFontSize
             font.bold: true
             color: Colors.primary
-            wrapMode: Text.Wrap
+            wrapMode: Text.WrapAnywhere
             maximumLineCount: GlobalSize.mediaBodyLineCount
           }
 
-          Rectangle {
+          Rectangle { // Separator
             Layout.fillWidth: true
             color: Colors.on_primary
             implicitHeight: GlobalSize.mediaSeparatorHeight
