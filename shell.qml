@@ -21,6 +21,11 @@ ShellRoot {
     function lock(): void {lock.locked = true;}
   }
 
+  IpcHandler {
+    target: "reload"
+    function reload(): void {Quickshell.reload(false);}
+  }
+
   Variants {
     model: Quickshell.screens
     
