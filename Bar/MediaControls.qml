@@ -19,7 +19,7 @@ PopupWindow {
 
   implicitHeight: GlobalSize.mediaHeight  
   implicitWidth: GlobalSize.mediaWidth
-  mask: maskItem
+  mask: Region { item: shape }
   color: "transparent"
   visible: true
    
@@ -75,11 +75,6 @@ PopupWindow {
         control2X: shape.width - GlobalSize.mediaConcaveRadius/2; control2Y: shape.height
       } 
       PathLine { x: 0; y: shape.height }
-    }
-
-    Item { //just for masking
-      id: maskItem
-      anchors.fill: parent
     }
 
     ColumnLayout {
