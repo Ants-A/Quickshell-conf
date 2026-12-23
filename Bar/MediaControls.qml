@@ -17,31 +17,37 @@ PopupWindow {
     onTriggered: curPlayer.positionChanged()
   }
 
-  implicitHeight: GlobalSize.mediaScanHeight  
+  implicitHeight: GlobalSize.mediaHeight  
   implicitWidth: GlobalSize.mediaWidth
+  mask: maskItem
   color: "transparent"
   visible: true
    
   function open() {
-    root.implicitHeight = GlobalSize.mediaHeight
+    shape.height = GlobalSize.mediaHeight
+    console.log(shape.height)
   }
 
   function close () {
-    root.implicitHeight = GlobalSize.mediaScanHeight
+    shape.height = GlobalSize.mediaScanHeight
+    console.log(shape.height)
   }
-
-  Behavior on implicitHeight {
-    SpringAnimation { 
-      spring: 30
-      damping: 1
-      epsilon: 0.5
-    }
-  }
-
 
   Shape {
     id: shape
-    anchors.fill: parent 
+    anchors {
+      left: parent.left
+      right: parent.right
+      bottom: parent.bottom
+    } 
+    height: GlobalSize.mediaScanHeight
+    Behavior on height {
+      SpringAnimation { 
+        spring: 30
+        damping: 1
+        epsilon: 0.5
+      }
+    }
     
     HoverHandler {
       onHoveredChanged: {
@@ -55,20 +61,25 @@ PopupWindow {
       strokeColor: "transparent"
 
       startX: 0
-      startY: root.height
+      startY: shape.height
 
       PathCubic { 
         x: GlobalSize.mediaConcaveRadius; y: GlobalSize.mediaScanHeight; 
-        control1X: GlobalSize.mediaConcaveRadius/2; control1Y: root.height
+        control1X: GlobalSize.mediaConcaveRadius/2; control1Y: shape.height
         control2X: GlobalSize.mediaConcaveRadius/2; control2Y: GlobalSize.mediaScanHeight
       } 
-      PathLine { x: root.width - GlobalSize.mediaConcaveRadius; y: GlobalSize.mediaScanHeight }
+      PathLine { x: shape.width - GlobalSize.mediaConcaveRadius; y: GlobalSize.mediaScanHeight }
       PathCubic { 
-        x: root.width; y: root.height; 
-        control1X: root.width - GlobalSize.mediaConcaveRadius/2; control1Y: GlobalSize.mediaScanHeight
-        control2X: root.width - GlobalSize.mediaConcaveRadius/2; control2Y: root.height
+        x: shape.width; y: shape.height; 
+        control1X: shape.width - GlobalSize.mediaConcaveRadius/2; control1Y: GlobalSize.mediaScanHeight
+        control2X: shape.width - GlobalSize.mediaConcaveRadius/2; control2Y: shape.height
       } 
-      PathLine { x: 0; y: root.height }
+      PathLine { x: 0; y: shape.height }
+    }
+
+    Item { //just for masking
+      id: maskItem
+      anchors.fill: parent
     }
 
     ColumnLayout {
