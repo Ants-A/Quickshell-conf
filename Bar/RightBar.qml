@@ -25,7 +25,7 @@ Rectangle {
 
     ShapePath {
       fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
-      strokeColor: Qt.alpha(Colors.primary, GlobalSize.barBackOpacity)
+      strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
 
 
       startX: rightShape.width

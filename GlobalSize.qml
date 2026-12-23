@@ -28,8 +28,8 @@ QtObject {
   readonly property real barRightWidth: 450 * scale
   readonly property real barLeftWidth: 450 * scale
   readonly property real barBackOpacity: 0.5 
-  readonly property real barFillOpacity: 0.5
-  readonly property real popupBackOpacity: barBackOpacity * (1 + barFillOpacity)
+  readonly property real barFillOpacity: 0.6
+  readonly property real popupBackOpacity:barBackOpacity * (1 + barFillOpacity)
   readonly property real barContentMarginScreen: 12 * scale
   readonly property real barEdgeRadius: 12 * scale
   readonly property real barConcaveRadius: 80 * scale

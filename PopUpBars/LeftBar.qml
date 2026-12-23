@@ -145,55 +145,57 @@ PanelWindow {
     Shape {
       id: brightnessShape
       anchors.fill: parent 
+      visible: false
       
       preferredRendererType: Shape.CurveRenderer
 
       ShapePath {
         fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
-        strokeColor: "transparent"
+        strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
 
-        startX: 0
+        startX: -1
         startY: 0
 
         PathCubic { 
           x: popUp.width - GlobalSize.leftBarScanWidth; y: GlobalSize.leftBarConcaveRadius; 
-          control1X: 0; control1Y: GlobalSize.leftBarConcaveRadius/2
+          control1X: -1; control1Y: GlobalSize.leftBarConcaveRadius/2
           control2X: popUp.width - GlobalSize.leftBarScanWidth; control2Y: GlobalSize.leftBarConcaveRadius/2
         } 
         PathLine { x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 - GlobalSize.leftBarConcaveRadius }
         PathCubic { 
-          x: 0; y: popUp.height/2; 
+          x: -1; y: popUp.height/2; 
           control1X: popUp.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
-          control2X: 0; control2Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
+          control2X: -1; control2Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
         } 
-        PathLine { x: 0; y: 0 }
+        PathLine { x: -1; y: 0 }
       }
     }
     Shape {
       id: volumeShape
       anchors.fill: parent 
+      visible: false
       
       preferredRendererType: Shape.CurveRenderer
 
       ShapePath {
         fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
-        strokeColor: "transparent"
+        strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
 
-        startX: 0
+        startX: -1
         startY: popUp.height/2
 
         PathCubic { 
           x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 + GlobalSize.leftBarConcaveRadius; 
-          control1X: 0; control1Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
+          control1X: -1; control1Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
           control2X: popUp.width - GlobalSize.leftBarScanWidth; control2Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
         } 
         PathLine { x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height - GlobalSize.leftBarConcaveRadius }
         PathCubic { 
-          x: 0; y: popUp.height; 
+          x: -1; y: popUp.height; 
           control1X: popUp.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
-          control2X: 0; control2Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
+          control2X: -1; control2Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
         } 
-        PathLine { x: 0; y: 0 }
+        PathLine { x: -1; y: 0 }
       }
     }
 
@@ -211,9 +213,9 @@ PanelWindow {
 
       ShapePath {
         fillColor: root.hovering ? Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity) : "transparent"
-        strokeColor: "transparent"
+        strokeColor: root.hovering ? Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity) : "transparent"
 
-        startX: 0
+        startX: -1
         startY: 0
 
         PathCubic { 
@@ -223,11 +225,11 @@ PanelWindow {
         } 
         PathLine { x: popUp.width - GlobalSize.leftBarScanWidth; y: popUp.height - GlobalSize.leftBarConcaveRadius }
         PathCubic { 
-          x: 0; y: popUp.height; 
+          x: -1; y: popUp.height; 
           control1X: popUp.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
-          control2X: 0; control2Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
+          control2X: -1; control2Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
         } 
-        PathLine { x: 0; y: 0 }
+        PathLine { x: -1; y: 0 }
       }
 
       ColumnLayout {

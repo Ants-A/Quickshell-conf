@@ -67,7 +67,7 @@ PanelWindow {
 
       ShapePath {
         fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
-        strokeColor: "transparent"
+        strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
 
         startX: popUp.width
         startY: 0

@@ -58,7 +58,7 @@ PopupWindow {
 
     ShapePath {
       fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
-      strokeColor: "transparent"
+      strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
 
       startX: 0
       startY: shape.height
