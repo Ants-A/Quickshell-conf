@@ -15,6 +15,8 @@ Rectangle {
   implicitWidth: GlobalSize.notWidth
   implicitHeight: contentRow.height
   color: Qt.alpha(Colors.background_dark, GlobalSize.notOpacity)
+  border.width: GlobalSize.notBorderWidth
+  border.color: Qt.alpha(Colors.primary, GlobalSize.notOpacity)
   radius: GlobalSize.notRadius
 
   RowLayout {
@@ -85,7 +87,7 @@ Rectangle {
             background: Rectangle {
               anchors.fill: parent
               color: actionBtn.hovered ? Colors.primary : Colors.secondary
-              border.width: GlobalSize.notBorderWidth
+              border.width: GlobalSize.notButtonBorderWidth
               border.color: actionBtn.hovered ? Colors.primary_container : Colors.primary
               radius: GlobalSize.notButtonRound
             }
