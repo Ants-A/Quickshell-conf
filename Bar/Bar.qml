@@ -38,9 +38,9 @@ Rectangle {
 
   PopupWindow {
     anchor.window: root.rootWindow
-    anchor.rect.x: left.width
+    anchor.rect.x: left.width - GlobalSize.visBarOvershoot
     anchor.rect.y: root.rootWindow.height
-    implicitWidth: Math.max(1, right.x - left.width) 
+    implicitWidth: Math.max(1, right.x - left.width + GlobalSize.visBarOvershoot*2) 
     implicitHeight: Math.max(1, root.height) 
     visible: true
     color: "transparent"
