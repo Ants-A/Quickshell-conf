@@ -16,7 +16,7 @@ Rectangle {
   property real curConcave: GlobalSize.barConcaveRadius
   Behavior on curConcave {
     SpringAnimation { 
-      spring: 10
+      spring: 8
       damping: 1
       epsilon: 0.5
     }
