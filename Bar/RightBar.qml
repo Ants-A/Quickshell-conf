@@ -33,11 +33,11 @@ Rectangle {
       
       PathLine { x: GlobalSize.barConcaveRadius * GlobalSize.scale; y: 0 }
       PathCubic { 
-        x: 0; y: rightShape.height; 
+        x: 0; y: rightShape.height + 1; 
         control1X: GlobalSize.barConcaveRadius/2  * GlobalSize.scale; control1Y: 0
-        control2X: GlobalSize.barConcaveRadius/2  * GlobalSize.scale; control2Y: rightShape.height
+        control2X: GlobalSize.barConcaveRadius/2  * GlobalSize.scale; control2Y: rightShape.height + 1
       } 
-      PathLine { x: rightShape.width; y: rightShape.height }
+      PathLine { x: rightShape.width; y: rightShape.height + 1 }
       PathLine { x: rightShape.width; y: 0 }
     }
   }
