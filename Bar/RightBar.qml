@@ -12,6 +12,25 @@ Rectangle {
   id: root
 
   required property var rootWindow
+  property real baseHeight: height
+  property real curConcave: GlobalSize.barConcaveRadius
+  Behavior on curConcave {
+    SpringAnimation { 
+      spring: 10
+      damping: 1
+      epsilon: 0.5
+    }
+  }
+
+  function open() {
+    rightShape.height = GlobalSize.barRightFullHeight
+    root.curConcave = GlobalSize.barFullConcaveRadius
+  }
+
+  function close () {
+    rightShape.height = baseHeight 
+    root.curConcave = GlobalSize.barConcaveRadius
+  }
 
   anchors {
     right: parent.right
@@ -22,43 +41,78 @@ Rectangle {
   color: "transparent" 
   
   PopupWindow {
+    id: popUp
     anchor.window: rootWindow
     anchor.rect.x: root.x
     anchor.rect.y: root.y
     visible: true
     color: "transparent"
+    mask: Region { item: rightShape }
 
     implicitWidth: root.width
-    implicitHeight: root.height
+    implicitHeight: GlobalSize.barRightFullHeight
+
+    HoverHandler {
+      onHoveredChanged: {
+        hovered ? root.open() : root.close()
+      }
+    }
 
     Shape {
       id: rightShape
-      anchors.fill: parent 
+      anchors{
+        bottom: parent.bottom
+        right: parent.right
+        left: parent.left
+      }
+
+      height: root.baseHeight
+
+      Behavior on height {
+        SpringAnimation { 
+          spring: 20
+          damping: 1
+          epsilon: 0.5
+        }
+      }
       
       preferredRendererType: Shape.CurveRenderer
 
       ShapePath {
+        id: path
         fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
         strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
 
+        property real k: Math.max(
+          0.5, 
+          Math.min(
+            1.0, 
+            Math.sqrt(2 * (rightShape.height+1) * GlobalSize.barConcaveSoftness / 3) 
+            / root.curConcave 
+          )
+        )
 
         startX: rightShape.width
         startY: 0
         
-        PathLine { x: GlobalSize.barConcaveRadius * GlobalSize.scale; y: 0 }
+        PathLine { x: root.curConcave; y: 0 }
         PathCubic { 
           x: 0; y: rightShape.height + 1; 
-          control1X: GlobalSize.barConcaveRadius/2  * GlobalSize.scale; control1Y: 0
-          control2X: GlobalSize.barConcaveRadius/2  * GlobalSize.scale; control2Y: rightShape.height + 1
+          control1X: root.curConcave * (1 - path.k); control1Y: 0
+          control2X: root.curConcave * path.k; control2Y: rightShape.height + 1
         } 
         PathLine { x: rightShape.width; y: rightShape.height + 1 }
         PathLine { x: rightShape.width; y: 0 }
       }
     }
 
-    RowLayout{
+    RowLayout { //Bottom icons
       id: rightRow
-      anchors.fill: parent
+      anchors {
+        bottom: parent.bottom
+        left: parent.left
+        right: parent.right
+      }
       spacing: 12
 
       Item { //Just to push stuff to the right

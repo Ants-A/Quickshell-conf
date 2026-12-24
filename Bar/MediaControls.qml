@@ -55,22 +55,32 @@ PopupWindow {
     preferredRendererType: Shape.CurveRenderer
 
     ShapePath {
+      id: path
       fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
       strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
+
+      property real k: Math.max(
+        0.5, 
+        Math.min(
+          1.0, 
+          Math.sqrt(2 * (shape.height) * GlobalSize.mediaConcaveSoftness / 3) 
+          / GlobalSize.mediaConcaveRadius 
+        )
+      )
 
       startX: 0
       startY: shape.height
 
       PathCubic { 
         x: GlobalSize.mediaConcaveRadius; y: GlobalSize.mediaScanHeight; 
-        control1X: GlobalSize.mediaConcaveRadius/2; control1Y: shape.height
-        control2X: GlobalSize.mediaConcaveRadius/2; control2Y: GlobalSize.mediaScanHeight
+        control1X: GlobalSize.mediaConcaveRadius * path.k; control1Y: shape.height
+        control2X: GlobalSize.mediaConcaveRadius * (1 - path.k); control2Y: GlobalSize.mediaScanHeight
       } 
       PathLine { x: shape.width - GlobalSize.mediaConcaveRadius; y: GlobalSize.mediaScanHeight }
       PathCubic { 
         x: shape.width; y: shape.height; 
-        control1X: shape.width - GlobalSize.mediaConcaveRadius/2; control1Y: GlobalSize.mediaScanHeight
-        control2X: shape.width - GlobalSize.mediaConcaveRadius/2; control2Y: shape.height
+        control1X: shape.width - GlobalSize.mediaConcaveRadius * (1 - path.k); control1Y: GlobalSize.mediaScanHeight
+        control2X: shape.width - GlobalSize.mediaConcaveRadius * path.k; control2Y: shape.height
       } 
       PathLine { x: 0; y: shape.height }
     }

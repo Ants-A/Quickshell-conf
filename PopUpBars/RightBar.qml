@@ -47,11 +47,6 @@ PanelWindow {
         epsilon: 0.5
       }
     }
-    Behavior on implicitHeight {
-      NumberAnimation { 
-        duration: 120 
-      }
-    }
 
     Shape {
       id: shape
@@ -66,22 +61,32 @@ PanelWindow {
       }
 
       ShapePath {
+        id: path
         fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
         strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
+
+        property real k: Math.max(
+          0.5, 
+          Math.min(
+            1.0, 
+            Math.sqrt(2 * (shape.height) * GlobalSize.rightBarConcaveSoftness / 3) 
+            / GlobalSize.rightBarConcaveRadius 
+          )
+        )
 
         startX: popUp.width
         startY: 0
 
         PathCubic { 
           x: GlobalSize.rightBarScanWidth; y: GlobalSize.rightBarConcaveRadius; 
-          control1X: popUp.width; control1Y: GlobalSize.rightBarConcaveRadius/2
-          control2X: GlobalSize.rightBarScanWidth; control2Y: GlobalSize.rightBarConcaveRadius/2
+          control1X: popUp.width; control1Y: GlobalSize.rightBarConcaveRadius * path.k
+          control2X: GlobalSize.rightBarScanWidth; control2Y: GlobalSize.rightBarConcaveRadius * (1 - path.k)
         } 
         PathLine { x: GlobalSize.rightBarScanWidth; y: popUp.height - GlobalSize.rightBarConcaveRadius }
         PathCubic { 
           x: popUp.width; y: popUp.height; 
-          control1X: GlobalSize.rightBarScanWidth; control1Y: popUp.height - GlobalSize.rightBarConcaveRadius/2
-          control2X: popUp.width; control2Y: popUp.height - GlobalSize.rightBarConcaveRadius/2
+          control1X: GlobalSize.rightBarScanWidth; control1Y: popUp.height - GlobalSize.rightBarConcaveRadius * (1 - path.k)
+          control2X: popUp.width; control2Y: popUp.height - GlobalSize.rightBarConcaveRadius * path.k
         } 
         PathLine { x: popUp.width; y: 0 }
       }

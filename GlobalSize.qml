@@ -25,14 +25,21 @@ QtObject {
   // Bar variables
   readonly property real barHeight: 28 * scale
   readonly property real barYMargin: 2 * scale
-  readonly property real barRightWidth: 450 * scale
-  readonly property real barLeftWidth: 450 * scale
   readonly property real barBackOpacity: 0.5 
   readonly property real barFillOpacity: 0.6
   readonly property real popupBackOpacity:barBackOpacity * (1 + barFillOpacity)
   readonly property real barContentMarginScreen: 12 * scale
   readonly property real barEdgeRadius: 12 * scale
   readonly property real barConcaveRadius: 80 * scale
+  readonly property real barFullConcaveRadius: 180 * scale
+  readonly property real barConcaveSoftness: 90 * scale
+
+  // Right bar specific
+  readonly property real barRightWidth: 450 * scale
+  readonly property real barRightFullHeight: 900 * scale
+
+  // Left bar specific
+  readonly property real barLeftWidth: 450 * scale
 
   //Battery icon
   readonly property real batteryHeight: 20 * scale
@@ -57,6 +64,7 @@ QtObject {
   readonly property real mediaHeight: 225 * scale
   readonly property real mediaScanHeight: 2 * scale
   readonly property real mediaConcaveRadius: 100 * scale
+  readonly property real mediaConcaveSoftness: 40 * scale
   readonly property real mediaContentXMargin: 12 * scale
   readonly property real mediaContentTopMargin: 24 * scale
   readonly property real mediaIconSize: 96 * scale
@@ -105,6 +113,7 @@ QtObject {
   readonly property real rightBarWidth: 160 * scale
   readonly property real rightBarHeight: 800 * scale
   readonly property real rightBarConcaveRadius: 100 * scale
+  readonly property real rightBarConcaveSoftness: 15 * scale
   readonly property real rightBarButtonXMargins: 20 * scale 
   readonly property real rightBarButtonBorderWidth: 3 * scale
   readonly property real rightBarButtonRadius: 10 * scale

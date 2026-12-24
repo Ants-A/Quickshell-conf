@@ -37,8 +37,18 @@ Rectangle {
       preferredRendererType: Shape.CurveRenderer
 
       ShapePath {
+        id: path
         fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
         strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
+
+        property real k: Math.max(
+          0.5, 
+          Math.min(
+            1.0, 
+            Math.sqrt(2 * (leftShape.height+1) * GlobalSize.barConcaveSoftness / 3) 
+            / GlobalSize.barConcaveRadius 
+          )
+        )
 
         startX: -1
         startY: 0
@@ -46,8 +56,8 @@ Rectangle {
         PathLine { x: leftShape.width - GlobalSize.barConcaveRadius * GlobalSize.scale; y: 0 }
         PathCubic { 
           x: leftShape.width; y: leftShape.height + 1; 
-          control1X: leftShape.width - GlobalSize.barConcaveRadius/2 * GlobalSize.scale; control1Y: 0
-          control2X: leftShape.width - GlobalSize.barConcaveRadius/2 * GlobalSize.scale; control2Y: leftShape.height + 1        
+          control1X: leftShape.width - GlobalSize.barConcaveRadius * path.k; control1Y: 0
+          control2X: leftShape.width - GlobalSize.barConcaveRadius * (1 - path.k); control2Y: leftShape.height + 1        
         } 
         PathLine { x: -1; y: leftShape.height + 1 }
         PathLine { x: -1; y: 0 }
