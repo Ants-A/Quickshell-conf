@@ -8,7 +8,7 @@ import qs
 
 
 Rectangle {
-  id: left
+  id: root
 
   anchors {
     left: parent.left
@@ -18,32 +18,44 @@ Rectangle {
   implicitWidth: GlobalSize.barLeftWidth   
   color: "transparent" 
   topRightRadius: GlobalSize.barEdgeRadius
-  
-  Shape {
-    id: leftShape
-    anchors.fill: parent 
-    
-    preferredRendererType: Shape.CurveRenderer
 
-    ShapePath {
-      fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
-      strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
 
-      startX: -1
-      startY: 0
+  PopupWindow {
+    anchor.window: rootWindow
+    anchor.rect.x: root.x
+    anchor.rect.y: root.y
+    visible: true
+    color: "transparent"
+
+    implicitWidth: root.width
+    implicitHeight: root.height
+
+    Shape {
+      id: leftShape
+      anchors.fill: parent 
       
-      PathLine { x: leftShape.width - GlobalSize.barConcaveRadius * GlobalSize.scale; y: 0 }
-      PathCubic { 
-        x: leftShape.width; y: leftShape.height + 1; 
-        control1X: leftShape.width - GlobalSize.barConcaveRadius/2 * GlobalSize.scale; control1Y: 0
-        control2X: leftShape.width - GlobalSize.barConcaveRadius/2 * GlobalSize.scale; control2Y: leftShape.height + 1        
-      } 
-      PathLine { x: -1; y: leftShape.height + 1 }
-      PathLine { x: -1; y: 0 }
-    }
-  }
+      preferredRendererType: Shape.CurveRenderer
 
-  SysPerf {
-    id: sysPerf
-  }
+      ShapePath {
+        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.barBackOpacity)
+        strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
+
+        startX: -1
+        startY: 0
+        
+        PathLine { x: leftShape.width - GlobalSize.barConcaveRadius * GlobalSize.scale; y: 0 }
+        PathCubic { 
+          x: leftShape.width; y: leftShape.height + 1; 
+          control1X: leftShape.width - GlobalSize.barConcaveRadius/2 * GlobalSize.scale; control1Y: 0
+          control2X: leftShape.width - GlobalSize.barConcaveRadius/2 * GlobalSize.scale; control2Y: leftShape.height + 1        
+        } 
+        PathLine { x: -1; y: leftShape.height + 1 }
+        PathLine { x: -1; y: 0 }
+      }
+    }
+
+    SysPerf {
+      id: sysPerf
+    }
+  }  
 }

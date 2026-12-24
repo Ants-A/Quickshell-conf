@@ -25,12 +25,10 @@ PopupWindow {
    
   function open() {
     shape.height = GlobalSize.mediaHeight
-    console.log(shape.height)
   }
 
   function close () {
     shape.height = GlobalSize.mediaScanHeight
-    console.log(shape.height)
   }
 
   Shape {

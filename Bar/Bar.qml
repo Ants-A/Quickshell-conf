@@ -24,6 +24,7 @@ Rectangle {
   
   RightBar {
     id: right
+    rootWindow: root.rootWindow
   }
 
   LeftBar {
