@@ -41,7 +41,7 @@ PopupWindow {
     height: GlobalSize.mediaScanHeight
     Behavior on height {
       SpringAnimation { 
-        spring: 30
+        spring: 20
         damping: 1
         epsilon: 0.5
       }

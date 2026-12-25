@@ -20,13 +20,13 @@ PanelWindow {
   color: "transparent"
 
   function open() {
-    popUp.implicitWidth = GlobalSize.rightBarWidth
-    popUp.implicitHeight = GlobalSize.rightBarHeight
+    shape.width = GlobalSize.rightBarWidth
+    shape.implicitHeight = GlobalSize.rightBarHeight
   }
 
   function close () {
-    popUp.implicitWidth = GlobalSize.rightBarScanWidth
-    popUp.implicitHeight = GlobalSize.rightBarScanHeight
+    shape.width = GlobalSize.rightBarScanWidth
+    shape.implicitHeight = GlobalSize.rightBarScanHeight
   }
   
   PopupWindow {
@@ -36,27 +36,33 @@ PanelWindow {
     anchor.rect.y: -implicitHeight / 2
 
     implicitHeight: GlobalSize.rightBarScanHeight  
-    implicitWidth: GlobalSize.rightBarScanWidth
+    implicitWidth: GlobalSize.rightBarWidth
     color: "transparent"
     visible: true
-
-    Behavior on implicitWidth {
-      SpringAnimation { 
-        spring: 30
-        damping: 1
-        epsilon: 0.5
-      }
-    }
+    mask: Region { item: shape }
 
     Shape {
       id: shape
-      anchors.fill: parent 
+      anchors {
+        top: parent.top
+        right: parent.right
+        bottom: parent.bottom
+      } 
       
       preferredRendererType: Shape.CurveRenderer
+      width: GlobalSize.rightBarScanWidth
 
       HoverHandler {
         onHoveredChanged: {
           hovered ? root.open() : root.close()
+        }
+      }
+
+      Behavior on width {
+        SpringAnimation { 
+          spring: 20
+          damping: 1
+          epsilon: 0.5
         }
       }
 
@@ -74,21 +80,21 @@ PanelWindow {
           )
         )
 
-        startX: popUp.width
+        startX: shape.width
         startY: 0
 
         PathCubic { 
           x: GlobalSize.rightBarScanWidth; y: GlobalSize.rightBarConcaveRadius; 
-          control1X: popUp.width; control1Y: GlobalSize.rightBarConcaveRadius * path.k
+          control1X: shape.width; control1Y: GlobalSize.rightBarConcaveRadius * path.k
           control2X: GlobalSize.rightBarScanWidth; control2Y: GlobalSize.rightBarConcaveRadius * (1 - path.k)
         } 
-        PathLine { x: GlobalSize.rightBarScanWidth; y: popUp.height - GlobalSize.rightBarConcaveRadius }
+        PathLine { x: GlobalSize.rightBarScanWidth; y: shape.height - GlobalSize.rightBarConcaveRadius }
         PathCubic { 
-          x: popUp.width; y: popUp.height; 
+          x: shape.width; y: shape.height; 
           control1X: GlobalSize.rightBarScanWidth; control1Y: popUp.height - GlobalSize.rightBarConcaveRadius * (1 - path.k)
-          control2X: popUp.width; control2Y: popUp.height - GlobalSize.rightBarConcaveRadius * path.k
+          control2X: shape.width; control2Y: shape.height - GlobalSize.rightBarConcaveRadius * path.k
         } 
-        PathLine { x: popUp.width; y: 0 }
+        PathLine { x: shape.width; y: 0 }
       }
       ColumnLayout {
         id: buttonColumn
