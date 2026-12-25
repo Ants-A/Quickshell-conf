@@ -49,7 +49,7 @@ Rectangle {
     color: "transparent"
     mask: Region { item: rightShape }
 
-    implicitWidth: root.width
+    implicitWidth: Math.max(1, root.width)
     implicitHeight: GlobalSize.barRightFullHeight
 
     HoverHandler {

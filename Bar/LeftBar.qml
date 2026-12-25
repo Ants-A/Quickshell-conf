@@ -27,8 +27,8 @@ Rectangle {
     visible: true
     color: "transparent"
 
-    implicitWidth: root.width
-    implicitHeight: root.height
+    implicitWidth: Math.max(1, root.width)
+    implicitHeight: Math.max(1, root.height)
 
     Shape {
       id: leftShape
