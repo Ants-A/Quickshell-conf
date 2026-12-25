@@ -151,7 +151,7 @@ PanelWindow {
 
       Behavior on width {
         SpringAnimation { 
-          spring: 30
+          spring: 20
           damping: 1
           epsilon: 0.5
         }
@@ -192,7 +192,7 @@ PanelWindow {
 
       Behavior on width {
         SpringAnimation { 
-          spring: 30
+          spring: 20
           damping: 1
           epsilon: 0.5
         }
@@ -233,7 +233,7 @@ PanelWindow {
 
       Behavior on width {
         SpringAnimation { 
-          spring: 30
+          spring: 20
           damping: 1
           epsilon: 0.5
         }
