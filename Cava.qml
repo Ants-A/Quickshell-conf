@@ -18,7 +18,7 @@ Item {
     "[general]",
     `bars = ${root.barCount}`,
     "framerate = 60",
-    "sensitivity = 150",
+    "sensitivity = 115",
     "[output]",
     "method = raw",
     "raw_target = /dev/stdout",

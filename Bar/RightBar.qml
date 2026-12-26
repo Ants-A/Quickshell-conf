@@ -104,6 +104,26 @@ Rectangle {
         PathLine { x: rightShape.width; y: rightShape.height + 1 }
         PathLine { x: rightShape.width; y: 0 }
       }
+
+      Rectangle {
+        anchors {
+          right: parent.right
+          bottom: parent.bottom
+          rightMargin: GlobalSize.barRightContentRightMargin
+          bottomMargin: root.baseHeight + GlobalSize.barRightContentBottomMargin
+        }
+        property real heightMult: (rightShape.height - root.baseHeight - anchors.bottomMargin) / (GlobalSize.barRightFullHeight - root.baseHeight)
+        width: GlobalSize.barRightContentWidth
+        height: GlobalSize.barRightContentHeight * heightMult 
+        radius: GlobalSize.barRightContentRadius
+        color: Qt.alpha(Colors.background_dark, GlobalSize.barRightContentBackgroundOpacity)
+        border.color: Colors.primary_container
+        border.width: GlobalSize.barRightContentBorderWidth
+
+        ColumnLayout {
+          anchors.fill: parent
+        }
+      }
     }
 
     RowLayout { //Bottom icons
