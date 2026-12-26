@@ -31,7 +31,7 @@ QtObject {
   readonly property real barContentMarginScreen: 12 * scale
   readonly property real barEdgeRadius: 12 * scale
   readonly property real barConcaveRadius: 80 * scale
-  readonly property real barFullConcaveRadius: 180 * scale
+  readonly property real barFullConcaveRadius: 120 * scale
   readonly property real barConcaveSoftness: 90 * scale
 
   // Right bar specific

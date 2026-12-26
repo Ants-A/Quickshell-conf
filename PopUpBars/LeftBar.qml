@@ -130,108 +130,16 @@ PanelWindow {
     implicitWidth: GlobalSize.leftBarWidth
     color: "transparent"
     visible: true
+    mask: Region{ item: parentContainer }
 
-    Shape {
-      id: brightnessShape
-      anchors {
+    Item {
+      id: parentContainer
+      anchors{
+        left: parent.left
         top: parent.top
         bottom: parent.bottom
-        left: parent.left
-      } 
-      width: GlobalSize.leftBarScanWidth 
-      visible: false
-      
-      preferredRendererType: Shape.CurveRenderer
-
-      Behavior on width {
-        SpringAnimation { 
-          spring: 20
-          damping: 1
-          epsilon: 0.5
-        }
       }
-
-      ShapePath {
-        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
-        strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
-
-        startX: -1
-        startY: 0
-
-        PathCubic { 
-          x: brightnessShape.width - GlobalSize.leftBarScanWidth; y: GlobalSize.leftBarConcaveRadius; 
-          control1X: -1; control1Y: GlobalSize.leftBarConcaveRadius/2
-          control2X: brightnessShape.width - GlobalSize.leftBarScanWidth; control2Y: GlobalSize.leftBarConcaveRadius/2
-        } 
-        PathLine { x: brightnessShape.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 - GlobalSize.leftBarConcaveRadius }
-        PathCubic { 
-          x: -1; y: brightnessShape.height/2; 
-          control1X: brightnessShape.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
-          control2X: -1; control2Y: brightnessShape.height/2 - GlobalSize.leftBarConcaveRadius/2
-        } 
-        PathLine { x: -1; y: 0 }
-      }
-    }
-    Shape {
-      id: volumeShape
-      anchors {
-        top: parent.top
-        bottom: parent.bottom
-        left: parent.left
-      } 
-      width: GlobalSize.leftBarScanWidth 
-      visible: false
-      
-      preferredRendererType: Shape.CurveRenderer
-
-      Behavior on width {
-        SpringAnimation { 
-          spring: 20
-          damping: 1
-          epsilon: 0.5
-        }
-      }
-
-      ShapePath {
-        fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
-        strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
-
-        startX: -1
-        startY: volumeShape.height/2
-
-        PathCubic { 
-          x: volumeShape.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 + GlobalSize.leftBarConcaveRadius; 
-          control1X: -1; control1Y: volumeShape.height/2 + GlobalSize.leftBarConcaveRadius/2
-          control2X: volumeShape.width - GlobalSize.leftBarScanWidth; control2Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
-        } 
-        PathLine { x: volumeShape.width - GlobalSize.leftBarScanWidth; y: popUp.height - GlobalSize.leftBarConcaveRadius }
-        PathCubic { 
-          x: -1; y: volumeShape.height; 
-          control1X: volumeShape.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
-          control2X: -1; control2Y: volumeShape.height - GlobalSize.leftBarConcaveRadius/2
-        } 
-        PathLine { x: -1; y: 0 }
-      }
-    }
-
-    Shape {
-      id: hoverShape
-      anchors {
-        top: parent.top
-        bottom: parent.bottom
-        left: parent.left
-      } 
-      width: GlobalSize.leftBarScanWidth 
- 
-      preferredRendererType: Shape.CurveRenderer
-
-      Behavior on width {
-        SpringAnimation { 
-          spring: 20
-          damping: 1
-          epsilon: 0.5
-        }
-      }
+      width: Math.max(hoverShape.width, brightnessShape.width, volumeShape.width) 
 
       HoverHandler {
         onHoveredChanged: {
@@ -239,162 +147,265 @@ PanelWindow {
         }
       }
 
-      ShapePath {
-        fillColor: root.hovering ? Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity) : "transparent"
-        strokeColor: root.hovering ? Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity) : "transparent"
-
-        startX: -1
-        startY: 0
-
-        PathCubic { 
-          x: hoverShape.width - GlobalSize.leftBarScanWidth; y: GlobalSize.leftBarConcaveRadius; 
-          control1X: 0; control1Y: GlobalSize.leftBarConcaveRadius/2
-          control2X: hoverShape.width - GlobalSize.leftBarScanWidth; control2Y: GlobalSize.leftBarConcaveRadius/2
+      Shape {
+        id: brightnessShape
+        anchors {
+          top: parent.top
+          bottom: parent.bottom
+          left: parent.left
         } 
-        PathLine { x: hoverShape.width - GlobalSize.leftBarScanWidth; y: popUp.height - GlobalSize.leftBarConcaveRadius }
-        PathCubic { 
-          x: -1; y: hoverShape.height; 
-          control1X: hoverShape.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
-          control2X: -1; control2Y: hoverShape.height - GlobalSize.leftBarConcaveRadius/2
-        } 
-        PathLine { x: -1; y: 0 }
-      }
-    }
-    ColumnLayout {
-      id: brightnessColumn
-      anchors {
-        top: parent.top
-        bottom: parent.bottom
-        left: parent.left
-        right: brightnessShape.visible ? brightnessShape.right : hoverShape.right
-        topMargin: GlobalSize.leftBarConcaveRadius
-        bottomMargin: GlobalSize.leftBarConcaveRadius + popUp.height/2
-        leftMargin: GlobalSize.leftBarScanWidth
-        rightMargin: GlobalSize.leftBarScanWidth
-      }
-      clip: true
-      spacing: GlobalSize.leftBarButtonSpacing
-
-      Text {
-        id: brightnessText
-        Layout.fillHeight: true
-        Layout.alignment: Qt.AlignHCenter
-        text: ""
-        font.pixelSize: GlobalSize.leftBarFontSize
-        color: Colors.primary
+        width: GlobalSize.leftBarScanWidth 
         visible: false
-      }
+        
+        preferredRendererType: Shape.CurveRenderer
 
-      Slider {
-        id: brightnessSlider
-        Layout.alignment: Qt.AlignHCenter
-        from: 0
-        value: root.curBrightness
-        to: 100
-        orientation: Qt.Vertical
-        snapMode: Slider.SnapAlways
-        stepSize: 5
-        implicitWidth: GlobalSize.leftSliderWidth
-        implicitHeight: GlobalSize.leftSliderHeight
-        visible: false
-        onMoved: {
-          root.changeBrightness(value)
+        Behavior on width {
+          SpringAnimation { 
+            spring: 20
+            damping: 1
+            epsilon: 0.5
+          }
         }
-        background: Rectangle {
-          x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
-          y: brightnessSlider.topPadding
-          implicitWidth: GlobalSize.leftSliderWidth
-          implicitHeight: brightnessSlider.availableHeight
-          radius: width / 2
-          color: Colors.on_primary
 
-          Rectangle {
-            y: brightnessSlider.visualPosition * parent.height
-            implicitWidth: parent.width
-            implicitHeight: brightnessSlider.position * parent.height
+        ShapePath {
+          fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
+          strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
+
+          startX: -1
+          startY: 0
+
+          PathCubic { 
+            x: brightnessShape.width - GlobalSize.leftBarScanWidth; y: GlobalSize.leftBarConcaveRadius; 
+            control1X: -1; control1Y: GlobalSize.leftBarConcaveRadius/2
+            control2X: brightnessShape.width - GlobalSize.leftBarScanWidth; control2Y: GlobalSize.leftBarConcaveRadius/2
+          } 
+          PathLine { x: brightnessShape.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 - GlobalSize.leftBarConcaveRadius }
+          PathCubic { 
+            x: -1; y: brightnessShape.height/2; 
+            control1X: brightnessShape.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height/2 - GlobalSize.leftBarConcaveRadius/2
+            control2X: -1; control2Y: brightnessShape.height/2 - GlobalSize.leftBarConcaveRadius/2
+          } 
+          PathLine { x: -1; y: 0 }
+        }
+      }
+      Shape {
+        id: volumeShape
+        anchors {
+          top: parent.top
+          bottom: parent.bottom
+          left: parent.left
+        } 
+        width: GlobalSize.leftBarScanWidth 
+        visible: false
+        
+        preferredRendererType: Shape.CurveRenderer
+
+        Behavior on width {
+          SpringAnimation { 
+            spring: 20
+            damping: 1
+            epsilon: 0.5
+          }
+        }
+
+        ShapePath {
+          fillColor: Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity)
+          strokeColor: Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity)
+
+          startX: -1
+          startY: volumeShape.height/2
+
+          PathCubic { 
+            x: volumeShape.width - GlobalSize.leftBarScanWidth; y: popUp.height/2 + GlobalSize.leftBarConcaveRadius; 
+            control1X: -1; control1Y: volumeShape.height/2 + GlobalSize.leftBarConcaveRadius/2
+            control2X: volumeShape.width - GlobalSize.leftBarScanWidth; control2Y: popUp.height/2 + GlobalSize.leftBarConcaveRadius/2
+          } 
+          PathLine { x: volumeShape.width - GlobalSize.leftBarScanWidth; y: popUp.height - GlobalSize.leftBarConcaveRadius }
+          PathCubic { 
+            x: -1; y: volumeShape.height; 
+            control1X: volumeShape.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
+            control2X: -1; control2Y: volumeShape.height - GlobalSize.leftBarConcaveRadius/2
+          } 
+          PathLine { x: -1; y: 0 }
+        }
+      }
+
+      Shape {
+        id: hoverShape
+        anchors {
+          top: parent.top
+          bottom: parent.bottom
+          left: parent.left
+        } 
+        width: GlobalSize.leftBarScanWidth 
+   
+        preferredRendererType: Shape.CurveRenderer
+
+        Behavior on width {
+          SpringAnimation { 
+            spring: 20
+            damping: 1
+            epsilon: 0.5
+          }
+        }
+
+        ShapePath {
+          fillColor: root.hovering ? Qt.alpha(Colors.background_dark, GlobalSize.popupBackOpacity) : "transparent"
+          strokeColor: root.hovering ? Qt.alpha(Colors.primary, GlobalSize.popupBackOpacity) : "transparent"
+
+          startX: -1
+          startY: 0
+
+          PathCubic { 
+            x: hoverShape.width - GlobalSize.leftBarScanWidth; y: GlobalSize.leftBarConcaveRadius; 
+            control1X: 0; control1Y: GlobalSize.leftBarConcaveRadius/2
+            control2X: hoverShape.width - GlobalSize.leftBarScanWidth; control2Y: GlobalSize.leftBarConcaveRadius/2
+          } 
+          PathLine { x: hoverShape.width - GlobalSize.leftBarScanWidth; y: popUp.height - GlobalSize.leftBarConcaveRadius }
+          PathCubic { 
+            x: -1; y: hoverShape.height; 
+            control1X: hoverShape.width - GlobalSize.leftBarScanWidth; control1Y: popUp.height - GlobalSize.leftBarConcaveRadius/2
+            control2X: -1; control2Y: hoverShape.height - GlobalSize.leftBarConcaveRadius/2
+          } 
+          PathLine { x: -1; y: 0 }
+        }
+      }
+      ColumnLayout {
+        id: brightnessColumn
+        anchors {
+          top: parent.top
+          bottom: parent.bottom
+          left: parent.left
+          right: brightnessShape.visible ? brightnessShape.right : hoverShape.right
+          topMargin: GlobalSize.leftBarConcaveRadius
+          bottomMargin: GlobalSize.leftBarConcaveRadius + popUp.height/2
+          leftMargin: GlobalSize.leftBarScanWidth
+          rightMargin: GlobalSize.leftBarScanWidth
+        }
+        clip: true
+        spacing: GlobalSize.leftBarButtonSpacing
+
+        Text {
+          id: brightnessText
+          Layout.fillHeight: true
+          Layout.alignment: Qt.AlignHCenter
+          text: ""
+          font.pixelSize: GlobalSize.leftBarFontSize
+          color: Colors.primary
+          visible: false
+        }
+
+        Slider {
+          id: brightnessSlider
+          Layout.alignment: Qt.AlignHCenter
+          from: 0
+          value: root.curBrightness
+          to: 100
+          orientation: Qt.Vertical
+          snapMode: Slider.SnapAlways
+          stepSize: 5
+          implicitWidth: GlobalSize.leftSliderWidth
+          implicitHeight: GlobalSize.leftSliderHeight
+          visible: false
+          onMoved: {
+            root.changeBrightness(value)
+          }
+          background: Rectangle {
+            x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
+            y: brightnessSlider.topPadding
+            implicitWidth: GlobalSize.leftSliderWidth
+            implicitHeight: brightnessSlider.availableHeight
             radius: width / 2
+            color: Colors.on_primary
+
+            Rectangle {
+              y: brightnessSlider.visualPosition * parent.height
+              implicitWidth: parent.width
+              implicitHeight: brightnessSlider.position * parent.height
+              radius: width / 2
+              color: Colors.primary
+            }
+          }
+          handle: Rectangle {
+            implicitWidth: GlobalSize.leftSliderHandleSize
+            implicitHeight: GlobalSize.leftSliderHandleSize
+            radius: GlobalSize.leftSliderHandleRadius
             color: Colors.primary
+
+            x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
+            y: brightnessSlider.topPadding + brightnessSlider.visualPosition * (brightnessSlider.availableHeight - height)
           }
         }
-        handle: Rectangle {
-          implicitWidth: GlobalSize.leftSliderHandleSize
-          implicitHeight: GlobalSize.leftSliderHandleSize
-          radius: GlobalSize.leftSliderHandleRadius
+      }
+      ColumnLayout {
+        id: volumeColumn
+        anchors {
+          top: parent.top
+          bottom: parent.bottom
+          left: parent.left
+          right: volumeShape.visible ? volumeShape.right : hoverShape.right
+          topMargin: GlobalSize.leftBarConcaveRadius + popUp.height/2
+          bottomMargin: GlobalSize.leftBarConcaveRadius
+          leftMargin: GlobalSize.leftBarScanWidth
+          rightMargin: GlobalSize.leftBarScanWidth
+        }
+        clip: true
+        spacing: GlobalSize.leftBarButtonSpacing
+
+        Text {
+          id: volumeText
+          Layout.fillHeight: true
+          Layout.alignment: Qt.AlignHCenter
+          text: root.audio.muted ? "󰖁" : "󰕾"
+          font.pixelSize: GlobalSize.leftBarFontSize
           color: Colors.primary
-
-          x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
-          y: brightnessSlider.topPadding + brightnessSlider.visualPosition * (brightnessSlider.availableHeight - height)
+          visible: false
         }
-      }
-    }
-    ColumnLayout {
-      id: volumeColumn
-      anchors {
-        top: parent.top
-        bottom: parent.bottom
-        left: parent.left
-        right: volumeShape.visible ? volumeShape.right : hoverShape.right
-        topMargin: GlobalSize.leftBarConcaveRadius + popUp.height/2
-        bottomMargin: GlobalSize.leftBarConcaveRadius
-        leftMargin: GlobalSize.leftBarScanWidth
-        rightMargin: GlobalSize.leftBarScanWidth
-      }
-      clip: true
-      spacing: GlobalSize.leftBarButtonSpacing
 
-      Text {
-        id: volumeText
-        Layout.fillHeight: true
-        Layout.alignment: Qt.AlignHCenter
-        text: root.audio.muted ? "󰖁" : "󰕾"
-        font.pixelSize: GlobalSize.leftBarFontSize
-        color: Colors.primary
-        visible: false
-      }
-
-      Slider {
-        id: volumeSlider
-        Layout.alignment: Qt.AlignHCenter
-        from: 0
-        value: root.audio.volume * 100
-        to: 100
-        orientation: Qt.Vertical
-        snapMode: Slider.SnapAlways
-        stepSize: 5
-        implicitWidth: GlobalSize.leftSliderWidth
-        implicitHeight: GlobalSize.leftSliderHeight
-        visible: false
-        onMoved: {
-          root.audio.volume = value / 100
-        }
-        background: Rectangle {
-          x: volumeSlider.leftPadding + (volumeSlider.availableWidth - width) / 2
-          y: volumeSlider.topPadding
+        Slider {
+          id: volumeSlider
+          Layout.alignment: Qt.AlignHCenter
+          from: 0
+          value: root.audio.volume * 100
+          to: 100
+          orientation: Qt.Vertical
+          snapMode: Slider.SnapAlways
+          stepSize: 5
           implicitWidth: GlobalSize.leftSliderWidth
-          implicitHeight: volumeSlider.availableHeight
-          radius: width / 2
-          color: Colors.on_primary
-
-          Rectangle {
-            y: volumeSlider.visualPosition * parent.height
-            implicitWidth: parent.width
-            implicitHeight: volumeSlider.position * parent.height
+          implicitHeight: GlobalSize.leftSliderHeight
+          visible: false
+          onMoved: {
+            root.audio.volume = value / 100
+          }
+          background: Rectangle {
+            x: volumeSlider.leftPadding + (volumeSlider.availableWidth - width) / 2
+            y: volumeSlider.topPadding
+            implicitWidth: GlobalSize.leftSliderWidth
+            implicitHeight: volumeSlider.availableHeight
             radius: width / 2
-            color: root.audio.muted ? Colors.background : Colors.primary
+            color: Colors.on_primary
+
+            Rectangle {
+              y: volumeSlider.visualPosition * parent.height
+              implicitWidth: parent.width
+              implicitHeight: volumeSlider.position * parent.height
+              radius: width / 2
+              color: root.audio.muted ? Colors.background : Colors.primary
+            }
+          }
+          handle: Rectangle {
+            implicitWidth: GlobalSize.leftSliderHandleSize
+            implicitHeight: GlobalSize.leftSliderHandleSize
+            radius: GlobalSize.leftSliderHandleRadius
+            color: Colors.primary
+
+            x: volumeSlider.leftPadding + (volumeSlider.availableWidth - width) / 2
+            y: volumeSlider.topPadding + volumeSlider.visualPosition * (volumeSlider.availableHeight - height)
           }
         }
-        handle: Rectangle {
-          implicitWidth: GlobalSize.leftSliderHandleSize
-          implicitHeight: GlobalSize.leftSliderHandleSize
-          radius: GlobalSize.leftSliderHandleRadius
-          color: Colors.primary
-
-          x: volumeSlider.leftPadding + (volumeSlider.availableWidth - width) / 2
-          y: volumeSlider.topPadding + volumeSlider.visualPosition * (volumeSlider.availableHeight - height)
-        }
       }
-    }
 
+    }
   }
   Timer {
     id: closeTimer
