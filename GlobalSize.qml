@@ -37,10 +37,10 @@ QtObject {
   // Right bar specific
   readonly property real barRightWidth: 450 * scale
   readonly property real barRightFullHeight: 900 * scale
-  readonly property real barRightContentRightMargin: 40 * scale
+  readonly property real barRightContentRightMargin: 10 * scale
   readonly property real barRightContentBottomMargin: 20 * scale
   readonly property real barRightContentHeight: barRightFullHeight - 40 * scale
-  readonly property real barRightContentWidth: barRightWidth - barFullConcaveRadius - 20 * scale
+  readonly property real barRightContentWidth: barRightWidth - barFullConcaveRadius
   readonly property real barRightContentRadius: 16 * scale
   readonly property real barRightContentBackgroundOpacity: barFillOpacity
   readonly property real barRightContentBorderWidth: 1 * scale
