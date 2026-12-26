@@ -131,12 +131,6 @@ PanelWindow {
     color: "transparent"
     visible: true
 
-    HoverHandler {
-      onHoveredChanged: {
-        hovered ? root.open() : root.close()
-      }
-    }
-
     Shape {
       id: brightnessShape
       anchors {
@@ -236,6 +230,12 @@ PanelWindow {
           spring: 20
           damping: 1
           epsilon: 0.5
+        }
+      }
+
+      HoverHandler {
+        onHoveredChanged: {
+          hovered ? root.open() : root.close()
         }
       }
 
