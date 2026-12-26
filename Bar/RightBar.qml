@@ -6,6 +6,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pipewire
 import QtQuick.Controls
+import "./RightBarComp"
 import qs
 
 Rectangle {
@@ -58,6 +59,11 @@ Rectangle {
       }
     }
 
+    BackgroundEffect.blurRegion: Region { 
+      item: rightBody 
+      radius: rightBody.radius
+    }
+
     Shape {
       id: rightShape
       anchors{
@@ -104,25 +110,8 @@ Rectangle {
         PathLine { x: rightShape.width; y: rightShape.height + 1 }
         PathLine { x: rightShape.width; y: 0 }
       }
-
-      Rectangle {
-        anchors {
-          right: parent.right
-          bottom: parent.bottom
-          rightMargin: GlobalSize.barRightBodyRightMargin
-          bottomMargin: root.baseHeight + GlobalSize.barRightBodyBottomMargin
-        }
-        property real heightMult: (rightShape.height - root.baseHeight - anchors.bottomMargin) / (GlobalSize.barRightFullHeight - root.baseHeight)
-        width: GlobalSize.barRightBodyWidth
-        height: GlobalSize.barRightBodyHeight * heightMult 
-        radius: GlobalSize.barRightBodyRadius
-        color: Qt.alpha(Colors.background_dark, GlobalSize.barRightBodyBackgroundOpacity)
-        border.color: Colors.primary_container
-        border.width: GlobalSize.barRightBodyBorderWidth
-
-        ColumnLayout {
-          anchors.fill: parent
-        }
+      Body {
+        id: rightBody
       }
     }
 
