@@ -109,16 +109,16 @@ Rectangle {
         anchors {
           right: parent.right
           bottom: parent.bottom
-          rightMargin: GlobalSize.barRightContentRightMargin
-          bottomMargin: root.baseHeight + GlobalSize.barRightContentBottomMargin
+          rightMargin: GlobalSize.barRightBodyRightMargin
+          bottomMargin: root.baseHeight + GlobalSize.barRightBodyBottomMargin
         }
         property real heightMult: (rightShape.height - root.baseHeight - anchors.bottomMargin) / (GlobalSize.barRightFullHeight - root.baseHeight)
-        width: GlobalSize.barRightContentWidth
-        height: GlobalSize.barRightContentHeight * heightMult 
-        radius: GlobalSize.barRightContentRadius
-        color: Qt.alpha(Colors.background_dark, GlobalSize.barRightContentBackgroundOpacity)
+        width: GlobalSize.barRightBodyWidth
+        height: GlobalSize.barRightBodyHeight * heightMult 
+        radius: GlobalSize.barRightBodyRadius
+        color: Qt.alpha(Colors.background_dark, GlobalSize.barRightBodyBackgroundOpacity)
         border.color: Colors.primary_container
-        border.width: GlobalSize.barRightContentBorderWidth
+        border.width: GlobalSize.barRightBodyBorderWidth
 
         ColumnLayout {
           anchors.fill: parent
